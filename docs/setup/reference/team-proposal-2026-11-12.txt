@@ -1,0 +1,179 @@
+Healthcare Regulation Surveillance: Healthcare Market Intelligence & Strategic Signal Assistance
+Team 7: Lashana Narayan (add names)
+MS-AAI 530 LLM
+
+Proposal
+Healthcare organizations face a constant stream of regulatory, competitive, payer, technology, and clinical developments, making it difficult to identify which change truly matters. We propose an LLM-enabled market intelligence assistant that analyzes a curated set of healthcare sources and converts relevant developments into structured, evidence-based strategic signals. 
+The application will summarize what happened, classify the type of signal, assess potential business impact, identify opportunities or risks, cite the supporting source and what should be monitored or investigated next. The team will evaluate the system using a set of known market events as unit tests to assess accuracy, consistency, evidence grounding and usefulness for decision support.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  PROJECT PLAN ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Phase 1: Define the Problem
+Research Question
+Can an LLM consistently turn healthcare market information into evidence-grounded strategic signals, and how much do structured output and grounding constraints reduce unsupported claims? 
+Intended Users
+Healthcare leaders working in clinical decision support and utilization management:
+Primary - Product Strategy and Market Intelligence: Analysts at a healthcare software company in clinical decision support or utilization management. 
+Secondary - Healthcare analytics: Leaders in healthcare analytics, clinical content and AI-enabled health products. 
+Organization profile: 
+Market categories (for signal)
+Regulatory / policy
+Payer / utilization management
+Competitive
+Technology / AI
+Clinical / healthcare trends
+
+Phase 2: Create the Dataset
+Start with approximately 30–40 source documents.
+For example:
+6 regulatory
+6 payer
+6 competitive
+6 AI/technology
+6 clinical/market
+5 intentionally ambiguous or low-relevance articles
+(We will want to test whether the model can distinguish between interesting news that don’t have a significant impact, and strategic signal)
+LLM integration
+Model: [e.g., Claude Sonnet 5.5 via the Anthropic API or Databricks Model Serving]. If time allows, we'll compare against a second model.
+Why: strong long-document reading, reliable structured (JSON) output, and access the team already has.
+Pipeline: load source → prompt with organization profile and output schema → JSON signal → code-based evidence check → weekly brief.
+Settings: fixed temperature, logged model version, and every run saved for reproducibility.
+
+How did we choose them?
+We deliberately choose a small but diverse source portfolio rather than trying to monitor healthcare broadly. The intent was to get enough variation to test whether the LLM can distinguish regulatory, payer, technology, competitive, and market signals.
+
+Priority
+Source
+What to collect
+Why
+1
+CMS
+Rules, fact sheets, Medicare Advantage, prior authorization, interoperability, Final Rule
+Direct impact on payer/provider workflows
+2
+ONC
+FHIR, USCDI, interoperability, health IT, AI policy
+Strong connection to healthcare technology and data strategy
+3
+FDA
+AI-enabled devices, digital health, CDS/AI regulation
+Good source for emerging clinical technology
+4
+Major payer announcements
+Prior auth, AI, UM, value-based care, digital health
+Represents customer/market behavior
+5
+Selected competitors/adjacent vendors
+Product launches, AI capabilities, partnerships
+Competitive intelligence
+6
+MedPAC
+Medicare Advantage, utilization, reimbursement, delivery-system trends
+Independent strategic context
+7
+1–2 healthcare publications
+Industry reporting and analysis
+Adds secondary interpretation to primary sources
+
+
+
+Phase 3: Establish the baseline prompt (20% of our grade!) through V3
+Baseline
+Add grounding and safety in Prompt V3
+This is where the project gets academically stronger.
+Add explicit instructions such as:
+Base factual statements only on the supplied source.
+Distinguish facts contained in the source from your interpretation of potential business impact.
+If insufficient evidence exists, state "Insufficient evidence."
+Do not invent competitors, regulatory requirements, market statistics, customer behavior, or financial impacts.
+Quote or identify the passage supporting each principal market signal.
+Recommendations should be framed as areas for investigation rather than established facts unless directly supported by the evidence.
+This becomes your context/safety feature.
+Now you have a very nice story:
+V1 → test → identify problems → V2 → test → identify problems → V3
+That directly satisfies the rubric's requirement that you demonstrate how the team shaped and evaluated model behavior.
+Phase 4: Evaluation
+I would select 15 cases from the dataset as your formal evaluation set.
+Three from each major category.
+Human reviewers establish expected answers for:
+1. Category
+Two team members should label the test test.
+Was the classification correct?
+Example:
+Regulatory vs. Competitive vs. Technology
+2. Relevance
+Human:
+High
+LLM:
+High
+Agreement = yes.
+3. Evidence grounding
+Does the evidence actually support the signal?
+Yes / Partial / No
+4. Hallucination
+Did the model make unsupported factual claims?
+Yes / No
+5. Business impact usefulness
+Human rating:
+1–5
+6. Consistency
+Run selected cases twice.
+Determine whether the model produces materially similar conclusions.
+Then compare:
+Prompt V1 vs. Prompt V3
+Your final evaluation could look like:
+Metric
+Prompt V1
+Prompt V3
+Correct classification
+Actual result
+Actual result
+Evidence grounded
+Actual result
+Actual result
+Unsupported claims
+Actual result
+Actual result
+Average usefulness
+Actual result
+Actual result
+Consistency
+Actual result
+Actual result
+
+Don't manufacture numbers. Your experiment generates them.
+This table would be one of the strongest elements of the final presentation.
+
+Phase 8: Build the repository (refer to the rubric - 25% of our grade!)
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Deliverable and Timeline
+
+Week
+Milestone
+Owner
+1
+Organization profile, source collection, test-set labeling
+Lashana
+2
+API pipeline, V1 and V2 prompts, JSON schema
+Lashana
+3
+V3 prompt, quote verifier, eval harness
+Deepika
+4
+Full evaluation runs, results table, weekly-brief output
+Deepika
+5
+Documentation, appendix, reflection, Github 
+Presentation
+Pranav
+All
+
+
+
+
+
+
+
+

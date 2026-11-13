@@ -1,0 +1,88 @@
+# Roadmap
+
+This roadmap lists the development stages in relay order. Owners and
+teammates' agents update the Status, Started and Finished fields and tick
+exit criteria. Stage definitions and exit criteria change only by a
+decision record, which is linked from the stage.
+
+| Stage | Name | Owner | Status | Started | Finished |
+| --- | --- | --- | --- | --- | --- |
+| 0 | Repository setup | Pranav Dhinakar | in progress | 2026-11-12 | |
+| 1 | Data, profile, pipeline, V1 and V2 | Lashana Narayan | not started | | |
+| 2 | V3, verifier, evaluation | Deepika Shrestha | not started | | |
+| 3 | Consolidation and end-to-end testing | Pranav Dhinakar | not started | | |
+| 4 | Presentation and submission | All | not started | | |
+
+## Stage 0, Repository setup
+
+- Owner: Pranav Dhinakar
+- Scope: repository skeleton and audit framework, before week 1 work.
+
+Exit criteria:
+
+- [ ] Skeleton matches `docs/setup/02-repo-spec.md`
+- [ ] CI passes on `main`
+- [ ] Teammates added as collaborators
+- [ ] First devlog entry and decision record merged
+
+## Stage 1, Data, profile, pipeline, V1 and V2
+
+- Owner: Lashana Narayan
+- Scope (proposal weeks 1 and 2): organization profile, source collection,
+  test-set labeling, API pipeline, V1 and V2 prompts, JSON schema.
+
+Exit criteria:
+
+- [ ] Organization profile final
+- [ ] Sources collected and listed in `data/manifest.csv` with a dev/eval
+      split
+- [ ] Labeling guide written and frozen
+- [ ] Evaluation labels set by two labelers and frozen
+- [ ] JSON schema defined
+- [ ] API pipeline produces signals for the dev set with V1 and V2
+- [ ] Handoff note written
+
+## Stage 2, V3, verifier, evaluation
+
+- Owner: Deepika Shrestha
+- Scope (proposal weeks 3 and 4): V3 prompt, quote verifier, evaluation
+  harness, full evaluation runs, results table, weekly-brief output.
+
+Exit criteria:
+
+- [ ] V3 prompt
+- [ ] Quote verifier with tests
+- [ ] Evaluation harness
+- [ ] Full evaluation runs committed in `eval/runs/`
+- [ ] Results table generated from committed runs
+- [ ] Weekly-brief output
+- [ ] Handoff note written
+
+## Stage 3, Consolidation and end-to-end testing
+
+- Owner: Pranav Dhinakar
+- Scope (proposal week 5, extended per
+  [decision 0001](decisions/0001-relay-structure.md)): consolidation into
+  one application, end-to-end testing, documentation, appendix, reflection,
+  GitHub.
+
+Exit criteria:
+
+- [ ] One coherent application with a demo interface
+- [ ] End-to-end use-case tests
+- [ ] README complete
+- [ ] Project documentation, prompt and testing appendix, and AI use and
+      ethics reflection written in `docs/`
+
+## Stage 4, Presentation and submission
+
+- Owner: All
+- Scope (proposal week 5): recorded presentation and submission.
+
+Exit criteria:
+
+- [ ] Recorded presentation with demo
+- [ ] Repository shared with the instructor
+- [ ] Peer evaluations submitted
+
+Stage end dates are set by the team and recorded here when agreed.
