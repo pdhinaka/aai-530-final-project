@@ -7,8 +7,8 @@ evidence-grounded strategic signal that rolls up into a weekly brief.
 
 ## Status
 
-The repository is at stage 0 (skeleton). See `docs/ROADMAP.md` for the
-current stage, its owner and the exit criteria.
+Stage 1 (data, profile, pipeline, V1 and V2) is in progress. See
+`docs/ROADMAP.md` for the current stage, its owner and the exit criteria.
 
 ## Team
 
@@ -57,12 +57,27 @@ line.
 
 ## Environment variables
 
-Copy `.env.example` to `.env` and fill in your own key. Each teammate uses
-their own key. Never commit `.env`.
+Models are served by the USD Databricks workspace through its Foundation
+Model APIs (decision 0004): `databricks-meta-llama-3-3-70b-instruct` (main)
+and `databricks-meta-llama-3-1-8b-instruct` (comparison). Notebooks run in
+the workspace authenticate automatically and need no variables.
+
+For model calls from a local machine, copy `.env.example` to `.env` and
+fill in your own values, or set `DATABRICKS_CONFIG_PROFILE` to a Databricks
+CLI profile. Never commit `.env`.
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `ANTHROPIC_API_KEY` | Yes, for any model call | Anthropic API access |
+| `DATABRICKS_HOST` | For local model calls | Workspace URL |
+| `DATABRICKS_TOKEN` | For local model calls | Personal access token |
+
+## Running the pipeline
+
+In Databricks, add this repository as a Git folder, open
+`notebooks/01_run_signals.py`, set the widgets (prompt versions, split,
+endpoint) and choose Run all. Each run appends one JSONL file to
+`eval/runs/`. The tests and checks below run offline and need no
+credentials.
 
 ## Running checks
 

@@ -8,7 +8,7 @@ decision record, which is linked from the stage.
 | Stage | Name | Owner | Status | Started | Finished |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Repository setup | Pranav Dhinakar | in progress | 2026-11-12 | |
-| 1 | Data, profile, pipeline, V1 and V2 | Lashana Narayan | not started | | |
+| 1 | Data, profile, pipeline, V1 and V2 | Lashana Narayan | in progress | 2026-11-22 | |
 | 2 | V3, verifier, evaluation | Deepika Shrestha | not started | | |
 | 3 | Consolidation and end-to-end testing | Pranav Dhinakar | not started | | |
 | 4 | Presentation and submission | All | not started | | |
@@ -33,14 +33,21 @@ Exit criteria:
 
 Exit criteria:
 
-- [ ] Organization profile final
-- [ ] Sources collected and listed in `data/manifest.csv` with a dev/eval
+- [x] Organization profile final
+- [x] Sources collected and listed in `data/manifest.csv` with a dev/eval
       split
-- [ ] Labeling guide written and frozen
-- [ ] Evaluation labels set by two labelers and frozen
-- [ ] JSON schema defined
-- [ ] API pipeline produces signals for the dev set with V1 and V2
-- [ ] Handoff note written
+- [x] Labeling guide written and frozen (`eval/labeling_guide.md`, written
+      after the first labels; see the guide)
+- [x] Evaluation labels set by two labelers and frozen
+      (`eval/labels_final.csv`, reconciled 2026-11-27)
+- [x] JSON schema defined
+- [x] API pipeline produces signals for the dev set with V1 and V2
+- [ ] Handoff note written (draft in `docs/handoff/lashana.md`)
+
+Decisions: [0002](decisions/0002-source-text-storage.md),
+[0003](decisions/0003-cascadia-organization-profile.md),
+[0004](decisions/0004-databricks-llama-models.md),
+[0005](decisions/0005-categories-and-dataset.md).
 
 ## Stage 2, V3, verifier, evaluation
 

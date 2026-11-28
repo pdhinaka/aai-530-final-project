@@ -7,5 +7,6 @@ settings. Shared grounding and safety rules are not configurable and do not
 belong here.
 
 A configuration is frozen before any evaluation labeling for that company.
-`corvane/` is a placeholder for the first company; its profile is a draft
-for Lashana Narayan (stage 1 owner) to replace or revise in stage 1.
+`cascadia/` holds the configuration for Cascadia Clinical Decisions
+(fictional): `profile.md` and `signal_schema.json`. It replaced the
+Corvane placeholder (decision 0003).
