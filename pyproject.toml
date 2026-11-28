@@ -7,7 +7,9 @@ name = "aai530-signals"
 version = "0.0.1"
 requires-python = ">=3.12"
 dependencies = [
-    "anthropic",
+    "databricks-sdk[openai]",
+    "openai",
+    "httpx",
     "pydantic>=2",
     "python-dotenv",
 ]
@@ -24,6 +26,10 @@ packages = ["signals"]
 [tool.ruff]
 line-length = 79
 target-version = "py312"
+
+[tool.ruff.lint.per-file-ignores]
+# Databricks notebook sources use runtime globals and cell-level imports.
+"notebooks/*.py" = ["F821", "E402"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

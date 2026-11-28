@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "category",
+    "relevance",
+    "relevance_rationale",
+    "business_impact",
+    "opportunity_or_risk",
+    "affected_products",
+    "evidence",
+    "monitor_next"
+  ],
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "2-3 sentences: what happened, who acted, and when."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["Regulatory/policy", "Payer/UM", "Market/technology"]
+    },
+    "relevance": {
+      "type": "string",
+      "enum": ["High", "Medium", "Low"]
+    },
+    "relevance_rationale": {
+      "type": "string",
+      "description": "One or two sentences explaining the relevance rating for Cascadia."
+    },
+    "business_impact": {
+      "type": "string",
+      "description": "Interpretation of what this could mean for Cascadia, its customers, or competitors."
+    },
+    "opportunity_or_risk": {
+      "type": "string",
+      "enum": ["Opportunity", "Risk", "Both", "Neither"]
+    },
+    "affected_products": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["Cascadia Criteria", "Cascadia Auth", "Cascadia BH", "Cascadia Insights", "None"]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "description": "Each principal claim paired with a verbatim quote from the source.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "quote"],
+        "properties": {
+          "claim": {"type": "string"},
+          "quote": {"type": "string"}
+        }
+      }
+    },
+    "monitor_next": {
+      "type": "array",
+      "description": "What the analyst should monitor or investigate next.",
+      "items": {"type": "string"}
+    }
+  }
+}
