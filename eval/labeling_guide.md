@@ -46,3 +46,24 @@ Reconciliation was completed on 2026-11-27. The labelers agreed on 6 of 11
 documents; of the 5 disagreements, MKT03 relevance changed to High and the
 other 4 kept Lashana Narayan's labels. Each changed or disputed row has a
 "Reconciled" note in `labels_final.csv`, which is now frozen.
+
+## Independent versus post-discussion labels
+
+`labels_deepika.csv` in this repository holds Deepika Shrestha's
+independent labels, made before the labelers discussed them. Deepika's
+evaluation notebook and summary report use a later copy of her labels,
+revised after that discussion: MKT04, PAY03 and PAY04 relevance changed
+from High to Medium. The agreement figures in her report are therefore
+post-discussion agreement, not independent agreement.
+
+| Comparison with `labels.csv` | Category | Relevance |
+| --- | --- | --- |
+| Independent (`labels_deepika.csv`, this repository) | 10/11, kappa 0.86 | 7/11, kappa 0.45 |
+| Post-discussion (Deepika's evaluation notebook) | 10/11, kappa 0.86 | 10/11, kappa 0.86 |
+
+Report the independent figures as inter-labeler agreement. Kappa values
+were computed with Cohen's formula over the 11 evaluation documents.
+
+Open: the final MKT03 relevance differs. `labels_final.csv` in this
+repository has High; Deepika's evaluation used Medium. The team must
+settle it and re-score the evaluation runs against the agreed label.
