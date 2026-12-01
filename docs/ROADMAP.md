@@ -8,8 +8,8 @@ decision record, which is linked from the stage.
 | Stage | Name | Owner | Status | Started | Finished |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Repository setup | Pranav Dhinakar | in progress | 2026-11-12 | |
-| 1 | Data, profile, pipeline, V1 and V2 | Lashana Narayan | in progress | 2026-11-22 | |
-| 2 | V3, verifier, evaluation | Deepika Shrestha | not started | | |
+| 1 | Data, profile, pipeline, V1 and V2 | Lashana Narayan | done | 2026-11-22 | 2026-11-27 |
+| 2 | V3, verifier, evaluation | Deepika Shrestha | in progress | 2026-11-27 | |
 | 3 | Consolidation and end-to-end testing | Pranav Dhinakar | not started | | |
 | 4 | Presentation and submission | All | not started | | |
 
@@ -42,7 +42,7 @@ Exit criteria:
       (`eval/labels_final.csv`, reconciled 2026-11-27)
 - [x] JSON schema defined
 - [x] API pipeline produces signals for the dev set with V1 and V2
-- [ ] Handoff note written (draft in `docs/handoff/lashana.md`)
+- [x] Handoff note written (`docs/handoff/lashana.md`)
 
 Decisions: [0002](decisions/0002-source-text-storage.md),
 [0003](decisions/0003-cascadia-organization-profile.md),
@@ -57,12 +57,16 @@ Decisions: [0002](decisions/0002-source-text-storage.md),
 
 Exit criteria:
 
-- [ ] V3 prompt
-- [ ] Quote verifier with tests
-- [ ] Evaluation harness
-- [ ] Full evaluation runs committed in `eval/runs/`
-- [ ] Results table generated from committed runs
-- [ ] Weekly-brief output
+- [x] V3 prompt (reviewed on the dev set and frozen before the
+      evaluation)
+- [x] Quote verifier with tests (`signals/verifier.py`,
+      `tests/test_verifier.py`; Deepika Shrestha's strict verifier is in
+      her notebook, without separate tests)
+- [x] Evaluation harness (`notebooks/02_evaluation_deepika.ipynb`)
+- [x] Full evaluation runs committed in `eval/runs/` (2026-11-30)
+- [x] Results table generated from committed runs
+      (`notebooks/02_score_and_brief.py`, `eval/results_eval.csv`)
+- [x] Weekly-brief output (`docs/examples/weekly_brief_v3_70b.md`)
 - [ ] Handoff note written
 
 ## Stage 3, Consolidation and end-to-end testing

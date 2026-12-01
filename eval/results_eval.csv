@@ -1,0 +1,6 @@
+config,valid_output,category_correct,relevance_exact,quotes_verified,mean_input_tokens,mean_output_tokens,mean_latency_s
+v1-70B,0/11,0/11,0/11,21/24,2876,383,11.1
+v2-70B,11/11,11/11,7/11,21/22,4697,420,14.7
+v3-70B,11/11,11/11,7/11,18/21,4997,437,22.0
+v3-70B-repeat,11/11,11/11,8/11,17/20,4997,443,7.0
+v3-8B,11/11,11/11,5/11,19/21,4977,402,3.7
