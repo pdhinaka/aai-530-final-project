@@ -10,7 +10,7 @@ decision record, which is linked from the stage.
 | 0 | Repository setup | Pranav Dhinakar | in progress | 2026-11-12 | |
 | 1 | Data, profile, pipeline, V1 and V2 | Lashana Narayan | done | 2026-11-22 | 2026-11-27 |
 | 2 | V3, verifier, evaluation | Deepika Shrestha | in progress | 2026-11-27 | |
-| 3 | Consolidation and end-to-end testing | Pranav Dhinakar | not started | | |
+| 3 | Consolidation and end-to-end testing | Pranav Dhinakar | in progress | 2026-12-04 | |
 | 4 | Presentation and submission | All | not started | | |
 
 ## Stage 0, Repository setup
@@ -79,7 +79,8 @@ Exit criteria:
 
 Exit criteria:
 
-- [ ] One coherent application with a demo interface
+- [x] One coherent application with a demo interface (`app/`,
+      Streamlit, 2026-12-04)
 - [ ] End-to-end use-case tests
 - [ ] README complete
 - [ ] Project documentation, prompt and testing appendix, and AI use and
