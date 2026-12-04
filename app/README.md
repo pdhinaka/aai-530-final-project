@@ -67,7 +67,8 @@ model, prompt version, temperature, max tokens, and SHA-256 hashes of the
 schema and the system and user messages, so a change to the prompt, the
 profile or the document makes a new key. A cached request is served with
 no call. The committed cache holds V3 on both models for the four dev
-documents. The app calls the package's steps directly and never
+documents. Set `APP_CACHE_DIR` to another directory to use it as
+the cache instead, for example an empty one to force live calls. The app calls the package's steps directly and never
 `pipeline.run_batch`, so it writes nothing under `eval/runs/`.
 
 `eval/smoke/` holds the Databricks and Ollama smoke tests on MKT01 that

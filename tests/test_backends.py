@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import backends
@@ -138,3 +139,11 @@ def test_smoke_files_load():
     rows = backends.load_smoke()
     assert {r["backend"] for r in rows} == {"databricks", "ollama"}
     assert all(r["doc_id"] == "MKT01" for r in rows)
+
+
+def test_cache_dir_can_be_overridden(tmp_path):
+    assert backends.cache_dir_from_env({}) == backends.DEFAULT_CACHE_DIR
+    blank = {"APP_CACHE_DIR": "  "}
+    assert backends.cache_dir_from_env(blank) == backends.DEFAULT_CACHE_DIR
+    custom = {"APP_CACHE_DIR": str(tmp_path)}
+    assert backends.cache_dir_from_env(custom) == Path(tmp_path)

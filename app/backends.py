@@ -3,7 +3,7 @@
 The app calls the package's steps one by one (build_messages, call_model,
 parse_signal, verify_evidence) instead of pipeline.run_batch, so a demo
 never writes under eval/runs/. Every live call is saved to a JSON cache in
-app/demo_cache/, keyed on everything that changes the request, so a retake
+app/demo_cache/ (or APP_CACHE_DIR), keyed on everything that changes the request, so a retake
 shows the same output instantly and offline.
 """
 
@@ -24,7 +24,7 @@ from signals.schema import parse_signal
 from signals.verifier import verify_evidence
 
 BACKEND = "databricks"
-CACHE_DIR = ROOT / "app" / "demo_cache"
+DEFAULT_CACHE_DIR = ROOT / "app" / "demo_cache"
 SMOKE_DIR = ROOT / "eval" / "smoke"
 RESULTS_FILE = ROOT / "eval" / "results_eval.csv"
 MODELS = {
@@ -41,6 +41,20 @@ CALL_TIMEOUT_S = 120
 SOURCE_LIVE = "live call"
 SOURCE_CACHE = "cache"
 SOURCE_RECORDED = "recorded run"
+
+
+def cache_dir_from_env(environ=None):
+    """The call cache directory: APP_CACHE_DIR if set, else the default.
+
+    Pointing APP_CACHE_DIR at an empty directory makes every request a
+    live call without touching the committed cache.
+    """
+    environ = os.environ if environ is None else environ
+    value = environ.get("APP_CACHE_DIR", "").strip()
+    return Path(value).expanduser() if value else DEFAULT_CACHE_DIR
+
+
+CACHE_DIR = cache_dir_from_env()
 
 
 class NotCachedError(LookupError):
