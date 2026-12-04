@@ -8,7 +8,7 @@ on, how outputs were scored, and how testing drove each revision. Every
 number comes from a run file named below.
 
 - Dev-set runs: `eval/runs/20261123T*.jsonl`.
-- Evaluation-set runs: produced by Deepika Shrestha on 2026-11-28 with
+- Evaluation-set runs: produced by Deepika Shrestha on 2026-11-28 UTC with
   `notebooks/02_evaluation_deepika.ipynb` and committed unchanged to
   `eval/runs/20261128T*.jsonl`. Their run IDs are listed in
   `eval/eval_run_ids.json`.
@@ -16,6 +16,9 @@ number comes from a run file named below.
   `notebooks/02_score_and_brief.py`, which scores those runs against
   `eval/labels_final.csv` and writes `eval/results_eval.csv` and
   `eval/results_eval_per_doc.csv`.
+- Human ratings and the LLM judge: `eval/judge/human_ratings_ds.csv` and
+  the saved outputs of `notebooks/03_llm_judge_deepika.ipynb`
+  (section 4).
 
 ## 1. Prompts
 
@@ -218,12 +221,24 @@ discussion: category 10/11 (Cohen's kappa 0.86), relevance 7/11 (kappa
 | Quotes verified | Each evidence quote is checked against the source text and marked exact, near (at least 90 percent contiguous match) or not found (`signals.verifier.verify_quote`) | Automatic |
 | Consistency | V3 on 70B run twice; same category and relevance both times | Automatic |
 | Cost and latency | Input and output tokens and seconds per call, logged in every run record | Automatic |
-| Unsupported claims | Does the signal state a fact that is not in the source? Yes or No | Human |
-| Usefulness | Would an analyst act on this signal? 1 to 5 | Human |
+| Unsupported claims | Does the signal state a fact that is not in the source? Yes or No | Human, blind; LLM judge on the same items |
+| Usefulness | Would an analyst act on this signal? 1 to 5 | Human, blind; LLM judge on the same items |
 
-A blinded human review sheet of 44 signals was prepared in Deepika
-Shrestha's Databricks folder (`results/deepika/rating_sheet.csv`). VERIFY:
-no ratings had been entered as of 2026-11-30.
+The human and judge ratings cover 44 signals: V2 70B, V3 70B, the V3 70B
+repeat and V3 8B on the 11 evaluation documents (V1 has no valid output to
+rate). Deepika Shrestha shuffled them into a sheet with no configuration
+column; the configuration key was read only after both sets of ratings
+existed.
+
+The judge is `system.ai.gpt-oss-120b`, called through the Databricks AI
+Gateway at temperature 0 with at most 3,000 output tokens and up to 3
+attempts per item. Its prompt and rubric are in
+`notebooks/03_llm_judge_deepika.ipynb`, code cell 3: the system message
+`JUDGE_SYSTEM` defines the two fields (`unsupported_claim_yes_no`, and
+`usefulness_1to5` with an anchor for each score) and asks for strict JSON
+with a rationale, and `judge_user_message` gives the judge the full
+source document, the signal and its quotes. The judge prompt does not
+include the organization profile.
 
 ## 4. Results
 
@@ -252,7 +267,9 @@ honestly, but did not stop the edited REG01 quote (example B).
 
 Runs (Deepika Shrestha, 2026-11-28 UTC): see `eval/eval_run_ids.json`. The
 prompt and profile files used for these runs match this repository's files
-(compared with line endings ignored).
+(compared with line endings ignored). That comparison is recorded in
+`docs/devlog/2026-11-30-lashana-eval-merge-and-docs.md`; the Databricks copy
+it was compared against is not in the repository.
 
 | | V1 70B | V2 70B | V3 70B | V3 70B repeat | V3 8B |
 | --- | --- | --- | --- | --- | --- |
@@ -274,6 +291,11 @@ relevance on 5/11.
 
 Latency varies with endpoint load (22.0 s and 7.0 s for the same
 configuration) and should not be used to rank configurations.
+
+Every row except the strict checker comes from `eval/results_eval.csv`.
+The strict-checker row is the saved output of
+`notebooks/02_evaluation_deepika.ipynb` (code cell 13); the checker is
+defined in code cell 9.
 
 Deepika's summary report scored relevance against an answer key with MKT03
 as Medium. This table uses the reconciled key, with MKT03 as High, so every
@@ -324,6 +346,28 @@ is a passage whose formatting differs from the source:
 Deepika's strict checker ignores punctuation and accepts ellipses, so it
 passes all three. The repository checker is the conservative gate for the
 weekly brief: any signal with an unverified quote goes to analyst review.
+
+### Human ratings and the LLM judge (44 signals)
+
+Human figures are recomputed from `eval/judge/human_ratings_ds.csv`. Judge
+figures and the per-configuration split are the saved outputs of
+`notebooks/03_llm_judge_deepika.ipynb` (code cells 3 to 5).
+
+| | V2 70B | V3 70B | V3 70B repeat | V3 8B | All 44 |
+| --- | --- | --- | --- | --- | --- |
+| Unsupported claim, human | 2/11 | 2/11 | 2/11 | 2/11 | 8/44 |
+| Unsupported claim, judge | 0/11 | 0/11 | 0/11 | 0/11 | 0/44 |
+| Mean usefulness, human | 3.00 | 3.18 | 3.18 | 2.82 | 3.05 |
+| Mean usefulness, judge | 4.18 | 4.00 | 4.00 | 4.27 | 4.11 |
+
+Agreement: unsupported claims 36/44, with all 8 disagreements being items
+the human flagged and the judge passed; usefulness mean absolute
+difference 1.07, exact on 9/44, within one point on 33/44. Six of the 8
+human flags are on the decoys (DEC02, DEC03), and three of them call
+Kaiser Permanente a competitor, which the organization profile does not.
+The judge ran 44/44 on the first attempt (150,714 input and 19,693 output
+tokens, mean 3.5 s). Discussion: `docs/PROJECT_DOCUMENTATION.md`
+section 8 and `docs/LLM_JUDGE_REPORT.md`.
 
 ## 5. Example outputs
 
@@ -395,5 +439,9 @@ unknown, so "Insufficient evidence" is slightly over-applied.
 
 ## 6. Open items
 
-- VERIFY: complete the human review (unsupported claims, usefulness) and
-  add the results to section 4.
+- A second human rater for the 44-item sheet, so the usefulness gap can be
+  split between the judge and the scale.
+- The judge's ratings file, the configuration key and the judge run log
+  are in Deepika Shrestha's Databricks folder. Until they are committed,
+  the judge figures in section 4 can be checked only against the saved
+  notebook output.
