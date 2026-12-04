@@ -93,7 +93,10 @@ for name, records in configs.items():
 
 def write_csv(path, rows):
     with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        # lineterminator keeps LF; csv's default is CRLF
+        writer = csv.DictWriter(
+            f, fieldnames=list(rows[0]), lineterminator="\n"
+        )
         writer.writeheader()
         writer.writerows(rows)
 
