@@ -21,9 +21,9 @@ decision record, which is linked from the stage.
 Exit criteria:
 
 - [ ] Skeleton matches `docs/setup/02-repo-spec.md`
-- [ ] CI passes on `main`
-- [ ] Teammates added as collaborators
-- [ ] First devlog entry and decision record merged
+- [x] CI passes on `main`
+- [x] Teammates added as collaborators
+- [x] First devlog entry and decision record merged
 
 ## Stage 1, Data, profile, pipeline, V1 and V2
 
