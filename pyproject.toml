@@ -19,6 +19,9 @@ dev = [
     "pytest",
     "ruff",
 ]
+app = [
+    "streamlit",
+]
 
 [tool.setuptools]
 packages = ["signals"]
