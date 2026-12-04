@@ -3,7 +3,7 @@
 **Project:** Strategic-signal extraction for Cascadia Clinical Decisions (fictional healthcare software company)
 **Author:** Deepika Shrestha — workstream: blind human ratings → LLM-as-judge evaluation
 **Date:** 2026-12-03 (judge run logged 2026-12-04 02:06 UTC)
-**Source notebook:** `LLM_as_Judge_Rating_Sheet`
+**Source notebook:** `notebooks/03_llm_judge_deepika.ipynb`
 **Audience:** Sections 1–6 are written for a general, non-technical reader. The handoff note and devlog at the end are for the project team.
 
 ---
@@ -33,7 +33,7 @@ Our pipeline turns healthcare news documents into short intelligence summaries f
 ## 3. What we did, step by step
 
 1. The evaluation pipeline produced 44 summaries from 11 sealed healthcare news documents (4 configurations × 11 documents), shuffled into a blind rating sheet (`rating_sheet.csv`).
-2. A human expert (Deepika, "DS") rated all 44 items blind and added a note on every rating (`rating_sheet_rated_final_12032026.csv`).
+2. A human expert (Deepika, "DS") rated all 44 items blind and added a note on every rating (`eval/judge/human_ratings_ds.csv`).
 3. The AI judge rated the same 44 items blind. For each item it saw only three things: the original source document, the summary, and the evidence quotes the summary cited. It returned its Yes/No and 1–5 ratings with a short written justification.
 4. We compared the two ratings item by item, and only then revealed which configuration produced which summary, to average ratings per configuration.
 
@@ -94,7 +94,7 @@ Six of the eight missed claims sit on the deliberately planted low-relevance "de
 * `rating_sheet_llm.csv` — 44 judge ratings: item, doc, unsupported Yes/No, usefulness 1–5, written rationale, judge model, status (all 44 "ok").
 * `rating_judge_summary.csv` — per-configuration aggregates (the table in Section 4).
 * `results/runs/20261204T020620Z_judge_gpt-oss-120b_ffd2.jsonl` — immutable per-call log (latency, tokens, temperature, model). A partial duplicate `20261204T020058Z_judge_gpt-oss-120b_32ef.jsonl` (40 items) is from an interrupted first re-run — safe to ignore or delete.
-* Human ratings: `rating_sheet_rated_final_12032026.csv` (rater DS, 44/44, with per-item notes). This is the file the agreement cell reads — NOT `rating_sheet_done.csv`.
+* Human ratings: `eval/judge/human_ratings_ds.csv` (rater DS, 44/44, with per-item notes). This is the file the agreement cell reads — NOT `rating_sheet_done.csv`.
 * Notebook: `LLM_as_Judge_Rating_Sheet` (Deepika's home folder). Cells: 1 explanation, 2 `%pip install -q "databricks-sdk[openai]"` (required on a fresh serverless session), 3 setup/widgets, 4 judge run, 5 per-config aggregate, 6 judge-vs-human agreement.
 
 **Do not confuse with the parallel judge artifacts** also in `results/deepika/` from the `02_llm_judge` notebook flow: `llm_judge_ratings.csv`, `llm_judge_by_config.csv`, `llm_judge/judge_gpt-oss-120b.jsonl`. Those come from a separate judge run; the numbers quoted in this report are from `rating_sheet_llm.csv` + `rating_judge_summary.csv`.
