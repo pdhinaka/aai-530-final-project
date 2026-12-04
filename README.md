@@ -8,9 +8,10 @@ product strategy analysts. AAI-530 Final Project 7.1, Team 7.
 
 ## Status
 
-Stages 0 to 2 are complete: data, profile, prompts V1 to V3, pipeline, and a
-55-call evaluation. Documentation and presentation (stages 3 and 4) are in
-progress. See `docs/ROADMAP.md`.
+Stage 1 (data, profile, prompts V1 and V2, pipeline) is done. Stage 2 (V3,
+verifier, 55-call evaluation) is in progress, waiting on its handoff note.
+Stage 3 (consolidation, demo app, documentation) is in progress. Stages 0
+and 4 are not finished. See `docs/ROADMAP.md`.
 
 ## Start here (for reviewers)
 
@@ -24,13 +25,20 @@ progress. See `docs/ROADMAP.md`.
 | Every model call, with raw output and quote checks | `eval/runs/*.jsonl` |
 | Why the project looks the way it does | `docs/decisions/`, `docs/devlog/` |
 
-You can review everything without credentials. To reproduce the results
+You can review everything without credentials. The code needs Python 3.12.
+To reproduce the results
 tables and the brief from the committed runs, with no model calls:
 
 ```
 pip install -e ".[dev]"
 python notebooks/02_score_and_brief.py
 ```
+
+## Demo app
+
+`app/` holds a Streamlit demo that takes a document to a signal with
+verified quotes and on to the weekly brief. Install, sign-in and run steps
+are in [`app/README.md`](app/README.md).
 
 ## Team
 
@@ -81,7 +89,10 @@ APIs (decision 0004). Temperature 0, at most 2,500 output tokens.
 | `notebooks/02_score_and_brief.py` | Scores the committed evaluation runs and writes the results tables and weekly brief |
 | `docs/` | Documentation, appendix, examples, roadmap, decisions, devlog, handoff notes |
 | `tests/` | Offline tests run by CI |
-| `app/` | Reserved for a demo application (not built) |
+| `app/` | Streamlit demo application and its call cache (`app/README.md`) |
+| `eval/judge/` | Human ratings used to check the LLM judge (`docs/LLM_JUDGE_REPORT.md`) |
+| `eval/smoke/` | Single-document smoke-test outputs from the Databricks and Ollama backends |
+| `docs/archive/` | Archived working files from teammates |
 
 ## Setup
 
@@ -109,14 +120,21 @@ line.
 Only needed for new model calls. Notebooks run in the Databricks workspace
 authenticate automatically and need no variables.
 
-For model calls from a local machine, copy `.env.example` to `.env` and
-fill in your own values, or set `DATABRICKS_CONFIG_PROFILE` to a Databricks
-CLI profile. Never commit `.env`.
+Personal access tokens are disabled in the University of San Diego
+workspace. For model calls from a local machine, sign in with the
+Databricks CLI and name the profile it creates:
+
+```
+databricks auth login --host <workspace URL>
+```
+
+Copy `.env.example` to `.env`, set `DATABRICKS_CONFIG_PROFILE` to that
+profile name, or export it in the shell. Never commit `.env`.
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `DATABRICKS_HOST` | For local model calls | Workspace URL |
-| `DATABRICKS_TOKEN` | For local model calls | Personal access token |
+| `DATABRICKS_CONFIG_PROFILE` | For local model calls | Databricks CLI profile name |
+| `DATABRICKS_HOST` and `DATABRICKS_TOKEN` | Alternative | Workspace URL and personal access token, only where tokens are allowed |
 
 ## Running new model calls
 
@@ -156,13 +174,13 @@ On the 11 evaluation documents (`docs/PROJECT_DOCUMENTATION.md`, section 8):
   supports its claim; the repository checker also rejects some faithful
   passages whose formatting differs.
 - Temperature 0 did not give identical results across repeated runs.
-- Human review of unsupported claims and usefulness was not completed.
+- Human review covers 44 blind ratings, and the LLM judge is a
+  second opinion, not ground truth. See `eval/judge/` and
+  `docs/LLM_JUDGE_REPORT.md`.
 - Cost is reported in tokens only; token prices were not set.
 - Sources are public, but nine are copyrighted press releases stored as
   full text while the repository is private (decision 0002). Replace them
   with URLs and excerpts before making the repository public.
-- The demo application in `app/` was not built; the demo runs in the
-  notebooks.
 
 ## How we work
 
