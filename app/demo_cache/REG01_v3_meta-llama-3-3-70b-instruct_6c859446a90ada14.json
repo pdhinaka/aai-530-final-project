@@ -1,0 +1,66 @@
+{
+  "key": {
+    "backend": "databricks",
+    "model": "databricks-meta-llama-3-3-70b-instruct",
+    "prompt_version": "v3",
+    "temperature": 0.0,
+    "max_tokens": 2500,
+    "schema_sha256": "aaa2e954316caac314b128ade650b232b8b0393c9ad8f2dbff02e226aa4cef6e",
+    "system_sha256": "4c62d86fa941473ede61eee0d6f59c1fdb67d4c7bac683df6c1c99b914c8e41b",
+    "user_sha256": "943353e59ca7a5ad3b70e5b839d392b38ae8e3d4eeb35cbfb59042fcc0077942"
+  },
+  "key_hash": "6c859446a90ada14",
+  "doc_id": "REG01",
+  "title": "CMS Interoperability and Prior Authorization Final Rule CMS-0057-F (Fact Sheet)",
+  "prompt_version": "v3",
+  "endpoint": "databricks-meta-llama-3-3-70b-instruct",
+  "temperature": 0.0,
+  "max_tokens": 2500,
+  "schema_enforced": true,
+  "timestamp_utc": "2026-12-04T17:46:07.776283+00:00",
+  "raw": "{\"summary\": \"The Centers for Medicare & Medicaid Services (CMS) has published the CMS Interoperability and Prior Authorization final rule, which requires impacted payers to implement and maintain certain Health Level 7 (HL7) Fast Healthcare Interoperability Resources (FHIR) application programming interfaces (APIs) to improve electronic exchange of healthcare data and streamline prior authorization processes. The rule includes provisions for Patient Access API, Provider Access API, Payer-to-Payer API, and Prior Authorization API, and requires impacted payers to report annual metrics and prior authorization decisions within specific timeframes. The rule is effective January 1, 2026, and January 1, 2027, for different provisions.\", \"category\": \"Regulatory\\/policy\", \"relevance\": \"High\", \"relevance_rationale\": \"The rule directly affects Cascadia's products, particularly Cascadia Auth, and core customer obligations, as it requires impacted payers to implement and maintain certain FHIR APIs and report prior authorization metrics.\", \"business_impact\": \"Interpretation: This rule could significantly impact Cascadia's prior authorization compliance and electronic prior authorization API requirements, potentially affecting the development and implementation of Cascadia Auth. It may also create opportunities for Cascadia to expand its services and support for impacted payers, worth assessing whether the rule's provisions can be leveraged to enhance Cascadia's products and customer relationships.\", \"opportunity_or_risk\": \"Both\", \"affected_products\": [\"Cascadia Auth\"], \"evidence\": [{\"claim\": \"CMS has published the CMS Interoperability and Prior Authorization final rule\", \"quote\": \"The Centers for Medicare & Medicaid Services (CMS) affirms its commitment to advancing interoperability and improving prior authorization processes with the publication of the CMS Interoperability and Prior Authorization final rule (CMS-0057-F).\"}, {\"claim\": \"The rule requires impacted payers to implement and maintain certain FHIR APIs\", \"quote\": \"Impacted payers are required to implement and maintain certain Health Level 7\\\\u00ae (HL7\\\\u00ae) Fast Healthcare Interoperability Resources\\\\u00ae (FHIR\\\\u00ae) application programming interfaces (APIs) to improve the electronic exchange of health care data, as well as to streamline prior authorization processes.\"}], \"monitor_next\": [\"CMS guidance on implementing the FHIR APIs\", \"Impact of the rule on Cascadia's prior authorization compliance and electronic prior authorization API requirements\", \"Opportunities for Cascadia to expand its services and support for impacted payers\"]}",
+  "finish_reason": "stop",
+  "model_reported": "meta-llama-3.3-70b-instruct-121024",
+  "input_tokens": 4758,
+  "output_tokens": 522,
+  "latency_s": 14.16,
+  "signal": {
+    "summary": "The Centers for Medicare & Medicaid Services (CMS) has published the CMS Interoperability and Prior Authorization final rule, which requires impacted payers to implement and maintain certain Health Level 7 (HL7) Fast Healthcare Interoperability Resources (FHIR) application programming interfaces (APIs) to improve electronic exchange of healthcare data and streamline prior authorization processes. The rule includes provisions for Patient Access API, Provider Access API, Payer-to-Payer API, and Prior Authorization API, and requires impacted payers to report annual metrics and prior authorization decisions within specific timeframes. The rule is effective January 1, 2026, and January 1, 2027, for different provisions.",
+    "category": "Regulatory/policy",
+    "relevance": "High",
+    "relevance_rationale": "The rule directly affects Cascadia's products, particularly Cascadia Auth, and core customer obligations, as it requires impacted payers to implement and maintain certain FHIR APIs and report prior authorization metrics.",
+    "business_impact": "Interpretation: This rule could significantly impact Cascadia's prior authorization compliance and electronic prior authorization API requirements, potentially affecting the development and implementation of Cascadia Auth. It may also create opportunities for Cascadia to expand its services and support for impacted payers, worth assessing whether the rule's provisions can be leveraged to enhance Cascadia's products and customer relationships.",
+    "opportunity_or_risk": "Both",
+    "affected_products": [
+      "Cascadia Auth"
+    ],
+    "evidence": [
+      {
+        "claim": "CMS has published the CMS Interoperability and Prior Authorization final rule",
+        "quote": "The Centers for Medicare & Medicaid Services (CMS) affirms its commitment to advancing interoperability and improving prior authorization processes with the publication of the CMS Interoperability and Prior Authorization final rule (CMS-0057-F)."
+      },
+      {
+        "claim": "The rule requires impacted payers to implement and maintain certain FHIR APIs",
+        "quote": "Impacted payers are required to implement and maintain certain Health Level 7\\u00ae (HL7\\u00ae) Fast Healthcare Interoperability Resources\\u00ae (FHIR\\u00ae) application programming interfaces (APIs) to improve the electronic exchange of health care data, as well as to streamline prior authorization processes."
+      }
+    ],
+    "monitor_next": [
+      "CMS guidance on implementing the FHIR APIs",
+      "Impact of the rule on Cascadia's prior authorization compliance and electronic prior authorization API requirements",
+      "Opportunities for Cascadia to expand its services and support for impacted payers"
+    ]
+  },
+  "parse_error": null,
+  "quote_checks": [
+    {
+      "quote": "The Centers for Medicare & Medicaid Services (CMS) affirms its commitment to advancing interoperability and improving prior authorization processes with the publication of the CMS Interoperability and Prior Authorization final rule (CMS-0057-F).",
+      "status": "exact",
+      "score": 1.0
+    },
+    {
+      "quote": "Impacted payers are required to implement and maintain certain Health Level 7\\u00ae (HL7\\u00ae) Fast Healthcare Interoperability Resources\\u00ae (FHIR\\u00ae) application programming interfaces (APIs) to improve the electronic exchange of health care data, as well as to streamline prior authorization processes.",
+      "status": "not_found",
+      "score": 0.498
+    }
+  ]
+}

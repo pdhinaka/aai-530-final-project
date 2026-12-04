@@ -1,0 +1,67 @@
+{
+  "key": {
+    "backend": "databricks",
+    "model": "databricks-meta-llama-3-3-70b-instruct",
+    "prompt_version": "v3",
+    "temperature": 0.0,
+    "max_tokens": 2500,
+    "schema_sha256": "aaa2e954316caac314b128ade650b232b8b0393c9ad8f2dbff02e226aa4cef6e",
+    "system_sha256": "4c62d86fa941473ede61eee0d6f59c1fdb67d4c7bac683df6c1c99b914c8e41b",
+    "user_sha256": "2828080fd909153d37e536d64817ba7cb03f1ddc69fce2fe62b4b1069271647e"
+  },
+  "key_hash": "076ba78ee5f74c58",
+  "doc_id": "PAY01",
+  "title": "Health Plans Reduce Prior Authorization, Support Continuity of Care and Enhanced Consumer Communications",
+  "prompt_version": "v3",
+  "endpoint": "databricks-meta-llama-3-3-70b-instruct",
+  "temperature": 0.0,
+  "max_tokens": 2500,
+  "schema_enforced": true,
+  "timestamp_utc": "2026-12-04T17:46:23.933478+00:00",
+  "raw": "{\"summary\": \"Health plans announced an update on their commitments to streamline and simplify prior authorization, having eliminated 11% of prior authorizations across various medical services since June 2025. This reduction aims to ease administrative burdens and speed access to evidence-based care. The plans also improved continuity of care and enhanced communications on prior authorization determinations.\", \"category\": \"Payer\\/UM\", \"relevance\": \"High\", \"relevance_rationale\": \"The update affects Cascadia's customers, particularly health plans, and impacts the prior authorization process, which is relevant to Cascadia Auth and Cascadia Insights.\", \"business_impact\": \"Interpretation: This development could lead to increased demand for Cascadia's prior authorization workflow and decision automation solutions, such as Cascadia Auth, as health plans strive to streamline and simplify prior authorization. It may also create opportunities for Cascadia to support health plans in achieving real-time electronic prior authorization and improving continuity of care.\", \"opportunity_or_risk\": \"Opportunity\", \"affected_products\": [\"Cascadia Auth\", \"Cascadia Insights\"], \"evidence\": [{\"claim\": \"Health plans eliminated 11% of prior authorizations across various medical services\", \"quote\": \"Since making the commitments, leading health plans eliminated 11% of prior authorizations across a range of medical services, representing 6.5 million fewer prior authorizations for patients.\"}, {\"claim\": \"Health plans improved continuity of care and enhanced communications on prior authorization determinations\", \"quote\": \"To ensure patients avoid disruptions in care, participating health plans will honor existing prior authorizations for benefit-equivalent, in-network services for a 90-day transition period.\"}], \"monitor_next\": [\"The implementation of real-time electronic prior authorization by January 1, 2027\", \"The impact of the prior authorization reductions on patient access to care and health plan administrative burdens\", \"Health plans' progress in achieving the commitments and the role of care providers in supporting these efforts\"]}",
+  "finish_reason": "stop",
+  "model_reported": "meta-llama-3.3-70b-instruct-121024",
+  "input_tokens": 3290,
+  "output_tokens": 404,
+  "latency_s": 10.92,
+  "signal": {
+    "summary": "Health plans announced an update on their commitments to streamline and simplify prior authorization, having eliminated 11% of prior authorizations across various medical services since June 2025. This reduction aims to ease administrative burdens and speed access to evidence-based care. The plans also improved continuity of care and enhanced communications on prior authorization determinations.",
+    "category": "Payer/UM",
+    "relevance": "High",
+    "relevance_rationale": "The update affects Cascadia's customers, particularly health plans, and impacts the prior authorization process, which is relevant to Cascadia Auth and Cascadia Insights.",
+    "business_impact": "Interpretation: This development could lead to increased demand for Cascadia's prior authorization workflow and decision automation solutions, such as Cascadia Auth, as health plans strive to streamline and simplify prior authorization. It may also create opportunities for Cascadia to support health plans in achieving real-time electronic prior authorization and improving continuity of care.",
+    "opportunity_or_risk": "Opportunity",
+    "affected_products": [
+      "Cascadia Auth",
+      "Cascadia Insights"
+    ],
+    "evidence": [
+      {
+        "claim": "Health plans eliminated 11% of prior authorizations across various medical services",
+        "quote": "Since making the commitments, leading health plans eliminated 11% of prior authorizations across a range of medical services, representing 6.5 million fewer prior authorizations for patients."
+      },
+      {
+        "claim": "Health plans improved continuity of care and enhanced communications on prior authorization determinations",
+        "quote": "To ensure patients avoid disruptions in care, participating health plans will honor existing prior authorizations for benefit-equivalent, in-network services for a 90-day transition period."
+      }
+    ],
+    "monitor_next": [
+      "The implementation of real-time electronic prior authorization by January 1, 2027",
+      "The impact of the prior authorization reductions on patient access to care and health plan administrative burdens",
+      "Health plans' progress in achieving the commitments and the role of care providers in supporting these efforts"
+    ]
+  },
+  "parse_error": null,
+  "quote_checks": [
+    {
+      "quote": "Since making the commitments, leading health plans eliminated 11% of prior authorizations across a range of medical services, representing 6.5 million fewer prior authorizations for patients.",
+      "status": "exact",
+      "score": 1.0
+    },
+    {
+      "quote": "To ensure patients avoid disruptions in care, participating health plans will honor existing prior authorizations for benefit-equivalent, in-network services for a 90-day transition period.",
+      "status": "exact",
+      "score": 1.0
+    }
+  ]
+}

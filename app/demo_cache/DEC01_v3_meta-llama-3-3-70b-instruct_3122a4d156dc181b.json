@@ -1,0 +1,56 @@
+{
+  "key": {
+    "backend": "databricks",
+    "model": "databricks-meta-llama-3-3-70b-instruct",
+    "prompt_version": "v3",
+    "temperature": 0.0,
+    "max_tokens": 2500,
+    "schema_sha256": "aaa2e954316caac314b128ade650b232b8b0393c9ad8f2dbff02e226aa4cef6e",
+    "system_sha256": "4c62d86fa941473ede61eee0d6f59c1fdb67d4c7bac683df6c1c99b914c8e41b",
+    "user_sha256": "bdba56eb8fbee6ff6192852a6630f831f9baef4bf53b8ad8b1c884b4d37aee8a"
+  },
+  "key_hash": "3122a4d156dc181b",
+  "doc_id": "DEC01",
+  "title": "FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease",
+  "prompt_version": "v3",
+  "endpoint": "databricks-meta-llama-3-3-70b-instruct",
+  "temperature": 0.0,
+  "max_tokens": 2500,
+  "schema_enforced": true,
+  "timestamp_utc": "2026-12-04T17:46:50.520609+00:00",
+  "raw": "{\"summary\": \"The FDA approved Infilbray (venglustat) tablets for treating neurological symptoms of Type 3 Gaucher disease in adults and pediatric patients. Infilbray works by reducing the accumulation of harmful substances in the body and brain. The approval is based on a clinical study showing improvement in neurological symptoms compared to enzyme replacement therapy.\", \"category\": \"Regulatory\\/policy\", \"relevance\": \"Low\", \"relevance_rationale\": \"The FDA approval of Infilbray does not directly affect Cascadia's products or customers, as it is a new treatment for a rare disease and not related to clinical decision support or utilization management.\", \"business_impact\": \"Interpretation: Insufficient evidence. The document does not provide information on how this approval could impact Cascadia's business or products.\", \"opportunity_or_risk\": \"Neither\", \"affected_products\": [\"None\"], \"evidence\": [{\"claim\": \"The FDA approved Infilbray for treating neurological symptoms of Type 3 Gaucher disease\", \"quote\": \"The U.S. Food and Drug Administration today approved Infilbray (venglustat) tablets, the first treatment for the neurological symptoms of Type 3 Gaucher disease (GD3) in adults and pediatric patients weighing at least 15 kg (approximately 33 pounds).\"}], \"monitor_next\": [\"Further information on the potential impact of Infilbray on the treatment of Gaucher disease\", \"Any updates on the use of Infilbray in clinical practice\"]}",
+  "finish_reason": "stop",
+  "model_reported": "meta-llama-3.3-70b-instruct-121024",
+  "input_tokens": 2974,
+  "output_tokens": 315,
+  "latency_s": 6.68,
+  "signal": {
+    "summary": "The FDA approved Infilbray (venglustat) tablets for treating neurological symptoms of Type 3 Gaucher disease in adults and pediatric patients. Infilbray works by reducing the accumulation of harmful substances in the body and brain. The approval is based on a clinical study showing improvement in neurological symptoms compared to enzyme replacement therapy.",
+    "category": "Regulatory/policy",
+    "relevance": "Low",
+    "relevance_rationale": "The FDA approval of Infilbray does not directly affect Cascadia's products or customers, as it is a new treatment for a rare disease and not related to clinical decision support or utilization management.",
+    "business_impact": "Interpretation: Insufficient evidence. The document does not provide information on how this approval could impact Cascadia's business or products.",
+    "opportunity_or_risk": "Neither",
+    "affected_products": [
+      "None"
+    ],
+    "evidence": [
+      {
+        "claim": "The FDA approved Infilbray for treating neurological symptoms of Type 3 Gaucher disease",
+        "quote": "The U.S. Food and Drug Administration today approved Infilbray (venglustat) tablets, the first treatment for the neurological symptoms of Type 3 Gaucher disease (GD3) in adults and pediatric patients weighing at least 15 kg (approximately 33 pounds)."
+      }
+    ],
+    "monitor_next": [
+      "Further information on the potential impact of Infilbray on the treatment of Gaucher disease",
+      "Any updates on the use of Infilbray in clinical practice"
+    ]
+  },
+  "parse_error": null,
+  "quote_checks": [
+    {
+      "quote": "The U.S. Food and Drug Administration today approved Infilbray (venglustat) tablets, the first treatment for the neurological symptoms of Type 3 Gaucher disease (GD3) in adults and pediatric patients weighing at least 15 kg (approximately 33 pounds).",
+      "status": "exact",
+      "score": 1.0
+    }
+  ]
+}

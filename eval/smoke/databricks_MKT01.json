@@ -1,0 +1,59 @@
+{
+  "key": {
+    "backend": "databricks",
+    "model": "databricks-meta-llama-3-3-70b-instruct",
+    "prompt_version": "v3",
+    "temperature": 0.0,
+    "max_tokens": 2500,
+    "doc_id": "MKT01",
+    "schema_enforced": true
+  },
+  "key_hash": "feec2578e957e29a",
+  "raw": "{\"summary\": \"Cohere Health has expanded its clinical intelligence and operations platform to include medical drug utilization management, allowing health plans to manage growing drug utilization and clinical complexity with greater control and precision. The Cohere Unify platform uses clinically trained AI systems to automate appropriate requests and connect clinical, operational, and policy intelligence. This expansion helps health plans address evolving federal requirements, including prior authorization and interoperability standards. Cohere Health's medical benefit drug utilization management capabilities are now available to new and existing health plan clients.\", \"category\": \"Market\\/technology\", \"relevance\": \"High\", \"relevance_rationale\": \"Cohere Health is a competitor to Cascadia in the prior authorization and utilization management space, and this expansion of their platform could impact Cascadia's market share and customer relationships. The mention of evolving federal requirements and interoperability standards also highlights the need for Cascadia to stay aligned with these developments.\", \"business_impact\": \"Interpretation: This development could pose a risk to Cascadia's market share in the prior authorization and utilization management space, as Cohere Health's expanded platform may attract new customers and retain existing ones. However, it also presents an opportunity for Cascadia to assess its own capabilities and invest in similar technologies to stay competitive. Worth assessing whether Cascadia's current products and services can meet the evolving needs of health plans and federal requirements.\", \"opportunity_or_risk\": \"Both\", \"affected_products\": [\"Cascadia Auth\", \"Cascadia Criteria\"], \"evidence\": [{\"claim\": \"Cohere Health has expanded its clinical intelligence and operations platform to include medical drug utilization management\", \"quote\": \"Cohere Health\\u00ae, the leading clinical intelligence and operations platform for health plans, today announced its expansion into medical drug utilization management, with drug and medical services decisions now sharing the same clinical intelligence layer on the Cohere Unify\\u2122 platform.\"}, {\"claim\": \"The expansion helps health plans address evolving federal requirements\", \"quote\": \"That foundation also extends to the infrastructure health plans need to address evolving prior authorization and interoperability requirements.\"}], \"monitor_next\": [\"Cohere Health's progress in implementing its medical benefit drug utilization management capabilities\", \"Health plan adoption and feedback on the Cohere Unify platform\", \"Federal regulatory updates on prior authorization and interoperability standards\"]}",
+  "finish_reason": "stop",
+  "model_reported": "meta-llama-3.3-70b-instruct-121024",
+  "input_tokens": 2906,
+  "output_tokens": 477,
+  "latency_s": 50.54,
+  "signal": {
+    "summary": "Cohere Health has expanded its clinical intelligence and operations platform to include medical drug utilization management, allowing health plans to manage growing drug utilization and clinical complexity with greater control and precision. The Cohere Unify platform uses clinically trained AI systems to automate appropriate requests and connect clinical, operational, and policy intelligence. This expansion helps health plans address evolving federal requirements, including prior authorization and interoperability standards. Cohere Health's medical benefit drug utilization management capabilities are now available to new and existing health plan clients.",
+    "category": "Market/technology",
+    "relevance": "High",
+    "relevance_rationale": "Cohere Health is a competitor to Cascadia in the prior authorization and utilization management space, and this expansion of their platform could impact Cascadia's market share and customer relationships. The mention of evolving federal requirements and interoperability standards also highlights the need for Cascadia to stay aligned with these developments.",
+    "business_impact": "Interpretation: This development could pose a risk to Cascadia's market share in the prior authorization and utilization management space, as Cohere Health's expanded platform may attract new customers and retain existing ones. However, it also presents an opportunity for Cascadia to assess its own capabilities and invest in similar technologies to stay competitive. Worth assessing whether Cascadia's current products and services can meet the evolving needs of health plans and federal requirements.",
+    "opportunity_or_risk": "Both",
+    "affected_products": [
+      "Cascadia Auth",
+      "Cascadia Criteria"
+    ],
+    "evidence": [
+      {
+        "claim": "Cohere Health has expanded its clinical intelligence and operations platform to include medical drug utilization management",
+        "quote": "Cohere Health®, the leading clinical intelligence and operations platform for health plans, today announced its expansion into medical drug utilization management, with drug and medical services decisions now sharing the same clinical intelligence layer on the Cohere Unify™ platform."
+      },
+      {
+        "claim": "The expansion helps health plans address evolving federal requirements",
+        "quote": "That foundation also extends to the infrastructure health plans need to address evolving prior authorization and interoperability requirements."
+      }
+    ],
+    "monitor_next": [
+      "Cohere Health's progress in implementing its medical benefit drug utilization management capabilities",
+      "Health plan adoption and feedback on the Cohere Unify platform",
+      "Federal regulatory updates on prior authorization and interoperability standards"
+    ]
+  },
+  "parse_error": null,
+  "schema_valid": true,
+  "quote_checks": [
+    {
+      "quote": "Cohere Health®, the leading clinical intelligence and operations platform for health plans, today announced its expansion into medical drug utilization management, with drug and medical services decisions now sharing the same clinical intelligence layer on the Cohere Unify™ platform.",
+      "status": "exact",
+      "score": 1.0
+    },
+    {
+      "quote": "That foundation also extends to the infrastructure health plans need to address evolving prior authorization and interoperability requirements.",
+      "status": "exact",
+      "score": 1.0
+    }
+  ]
+}

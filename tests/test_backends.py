@@ -6,6 +6,7 @@ import pytest
 
 from signals import brief
 from signals.client import ENDPOINT_MAIN, ENDPOINT_SMALL
+from signals.data import load_document
 from signals.pipeline import build_messages
 
 DOC = "Payers must answer prior authorization requests within 72 hours."
@@ -123,3 +124,17 @@ def test_recorded_record_finds_a_dev_run():
     assert record["prompt_version"] == "v3"
     assert backends.recorded_record("MKT01", "v3", "no-such-model") is None
 
+
+def test_committed_cache_serves_mkt01_offline(monkeypatch):
+    monkeypatch.delenv("DATABRICKS_CONFIG_PROFILE", raising=False)
+    record = backends.analyze(load_document("MKT01"), "MKT01", "MKT01",
+                              client_factory=no_client)
+    assert record["source"] == backends.SOURCE_CACHE
+    assert record["endpoint"] == ENDPOINT_MAIN
+    assert record["parse_error"] is None
+
+
+def test_smoke_files_load():
+    rows = backends.load_smoke()
+    assert {r["backend"] for r in rows} == {"databricks", "ollama"}
+    assert all(r["doc_id"] == "MKT01" for r in rows)

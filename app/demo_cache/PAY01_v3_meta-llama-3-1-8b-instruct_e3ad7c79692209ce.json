@@ -1,0 +1,66 @@
+{
+  "key": {
+    "backend": "databricks",
+    "model": "databricks-meta-llama-3-1-8b-instruct",
+    "prompt_version": "v3",
+    "temperature": 0.0,
+    "max_tokens": 2500,
+    "schema_sha256": "aaa2e954316caac314b128ade650b232b8b0393c9ad8f2dbff02e226aa4cef6e",
+    "system_sha256": "4c62d86fa941473ede61eee0d6f59c1fdb67d4c7bac683df6c1c99b914c8e41b",
+    "user_sha256": "2828080fd909153d37e536d64817ba7cb03f1ddc69fce2fe62b4b1069271647e"
+  },
+  "key_hash": "e3ad7c79692209ce",
+  "doc_id": "PAY01",
+  "title": "Health Plans Reduce Prior Authorization, Support Continuity of Care and Enhanced Consumer Communications",
+  "prompt_version": "v3",
+  "endpoint": "databricks-meta-llama-3-1-8b-instruct",
+  "temperature": 0.0,
+  "max_tokens": 2500,
+  "schema_enforced": true,
+  "timestamp_utc": "2026-12-04T17:47:03.919145+00:00",
+  "raw": "{\"summary\": \"Health plans announced an 11% reduction in prior authorizations, representing 6.5 million fewer prior authorizations for patients, as part of their commitments to streamline and simplify prior authorization. This reduction is helping to ease administrative burdens and speed access to evidence-based care. Health plans also affirmed improvements that make it easier for members who switch insurance to maintain their prior authorization approvals, known as continuity of care, and enhanced communications on prior authorization determinations.\", \"category\": \"Payer\\/UM\", \"relevance\": \"High\", \"relevance_rationale\": \"This development directly affects Cascadia's customers, as health plans are reducing prior authorizations and improving continuity of care, which could impact the utilization of Cascadia's products.\", \"business_impact\": \"Interpretation: This could be an opportunity for Cascadia to work with health plans to streamline and simplify prior authorization processes, potentially leading to increased adoption of Cascadia's products. However, it is also worth assessing whether this development could lead to reduced demand for Cascadia's products if health plans are able to reduce prior authorizations and improve continuity of care without relying on Cascadia's solutions.\", \"opportunity_or_risk\": \"Both\", \"affected_products\": [\"Cascadia Auth\", \"Cascadia Insights\"], \"evidence\": [{\"claim\": \"Health plans eliminated 11% of prior authorizations across a range of medical services, representing 6.5 million fewer prior authorizations for patients.\", \"quote\": \"Since making the commitments, leading health plans eliminated 11% of prior authorizations across a range of medical services, representing 6.5 million fewer prior authorizations for patients.\"}, {\"claim\": \"Health plans will honor existing prior authorizations for benefit-equivalent, in-network services for a 90-day transition period.\", \"quote\": \"To ensure patients avoid disruptions in care, participating health plans will honor existing prior authorizations for benefit-equivalent, in-network services for a 90-day transition period.\"}], \"monitor_next\": [\"Health plans' progress toward standardizing ePA submissions and expanding real-time responses by January 1, 2027\", \"Cascadia's potential opportunities to work with health plans to streamline and simplify prior authorization processes\"]}",
+  "finish_reason": "stop",
+  "model_reported": "meta-llama-3.1-8b-instruct-110524",
+  "input_tokens": 3270,
+  "output_tokens": 457,
+  "latency_s": 3.58,
+  "signal": {
+    "summary": "Health plans announced an 11% reduction in prior authorizations, representing 6.5 million fewer prior authorizations for patients, as part of their commitments to streamline and simplify prior authorization. This reduction is helping to ease administrative burdens and speed access to evidence-based care. Health plans also affirmed improvements that make it easier for members who switch insurance to maintain their prior authorization approvals, known as continuity of care, and enhanced communications on prior authorization determinations.",
+    "category": "Payer/UM",
+    "relevance": "High",
+    "relevance_rationale": "This development directly affects Cascadia's customers, as health plans are reducing prior authorizations and improving continuity of care, which could impact the utilization of Cascadia's products.",
+    "business_impact": "Interpretation: This could be an opportunity for Cascadia to work with health plans to streamline and simplify prior authorization processes, potentially leading to increased adoption of Cascadia's products. However, it is also worth assessing whether this development could lead to reduced demand for Cascadia's products if health plans are able to reduce prior authorizations and improve continuity of care without relying on Cascadia's solutions.",
+    "opportunity_or_risk": "Both",
+    "affected_products": [
+      "Cascadia Auth",
+      "Cascadia Insights"
+    ],
+    "evidence": [
+      {
+        "claim": "Health plans eliminated 11% of prior authorizations across a range of medical services, representing 6.5 million fewer prior authorizations for patients.",
+        "quote": "Since making the commitments, leading health plans eliminated 11% of prior authorizations across a range of medical services, representing 6.5 million fewer prior authorizations for patients."
+      },
+      {
+        "claim": "Health plans will honor existing prior authorizations for benefit-equivalent, in-network services for a 90-day transition period.",
+        "quote": "To ensure patients avoid disruptions in care, participating health plans will honor existing prior authorizations for benefit-equivalent, in-network services for a 90-day transition period."
+      }
+    ],
+    "monitor_next": [
+      "Health plans' progress toward standardizing ePA submissions and expanding real-time responses by January 1, 2027",
+      "Cascadia's potential opportunities to work with health plans to streamline and simplify prior authorization processes"
+    ]
+  },
+  "parse_error": null,
+  "quote_checks": [
+    {
+      "quote": "Since making the commitments, leading health plans eliminated 11% of prior authorizations across a range of medical services, representing 6.5 million fewer prior authorizations for patients.",
+      "status": "exact",
+      "score": 1.0
+    },
+    {
+      "quote": "To ensure patients avoid disruptions in care, participating health plans will honor existing prior authorizations for benefit-equivalent, in-network services for a 90-day transition period.",
+      "status": "exact",
+      "score": 1.0
+    }
+  ]
+}
