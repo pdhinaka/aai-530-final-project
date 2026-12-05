@@ -7,7 +7,7 @@
 - Pull request or commit: commits "Open the Brief tab on the dev-document
   call cache brief" and "Add the offline review path and align status" on
   `pranav/stage3-app`
-- Reviewed by: pending (Pranav)
+- Reviewed by: Pranav Dhinakar, 2026-12-05
 
 ## What changed and why
 

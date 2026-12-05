@@ -6,7 +6,7 @@
   (`claude-sonnet-5-5`)
 - Pull request or commit: commit "Add demo screenshots, GIF and video link
   to the README" on `pranav/stage3-app`
-- Reviewed by: pending (Pranav)
+- Reviewed by: Pranav Dhinakar, 2026-12-05
 
 ## What changed and why
 

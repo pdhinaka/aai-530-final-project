@@ -402,7 +402,6 @@ What it means for this project:
    claim, and mean usefulness was about 3 on a 5-point scale. The decoy
    signals carry most of the unsupported claims: when the model writes an
    impact for a document that has none for Cascadia, it fills the gap.
-   <!-- confirm: Pranav -->
 2. **No configuration stands out.** Human usefulness ranges from 2.82 (8B)
    to 3.18 (v3 70B), a spread of 0.36, or 4 rating points summed over 11
    items, so the ratings do not separate v2 from v3 or 70B from 8B.
@@ -412,7 +411,6 @@ What it means for this project:
    difference: the human's 8 flags are factual errors, and the judge
    passed all of them. A passed judge check should not be shown to an
    analyst as a sign that a signal is grounded.
-   <!-- confirm: Pranav -->
 4. **Possible causes.** The judge prompt describes Cascadia as a
    behavioral-health EHR and analytics vendor and does not include the
    organization profile, so the judge could not know that Kaiser
@@ -481,7 +479,6 @@ before any judge output was seen.
   and third by labeling interpretation, attaching quotes and holding
   signals with unverified quotes, but it cannot stop a reader from
   forwarding a brief without checking it.
-  <!-- confirm: Pranav -->
 - **Accessibility.** The weekly brief is plain Markdown text, which a
   screen reader can read and which needs no special software. In the
   demo app the schema check and each quote's status are written as words
@@ -491,7 +488,6 @@ before any judge output was seen.
   analysts reading English-language US policy and market news, so the
   English-only limit matches the use case, but a team with other readers
   would need it addressed.
-  <!-- confirm: Pranav -->
 
 ## 11. Use of AI during development
 
@@ -535,8 +531,9 @@ are the system under test, not development tools.
    (Pacific Clinics selects Netsmart) as Medium. Deepika labeled it High
    independently. After discussion the team overrode the AI draft and set
    High: Netsmart is a named competitor, and the customer is in California
-   behavioral health, Cascadia BH's core segment. Every model configuration
-   still rated MKT03 Medium, the same call the AI draft had made.
+   behavioral health, Cascadia BH's core segment. Every schema-valid
+   configuration still rated MKT03 Medium, the same call the AI draft had
+   made.
 2. **The quote checker.** The AI wrote the original verifier
    (`signals.verifier`), which normalizes case, whitespace, curly quotes
    and dashes. Deepika did not rely on it alone and wrote a stricter one in
@@ -553,7 +550,10 @@ are the system under test, not development tools.
    automatic retries on rate limits. Lashana rejected all three: the
    automated checks and a short Yes/No and 1-to-5 human review already
    cover the assignment's criteria, and the extra work did not fit the
-   timeline.
+   timeline. The team later reversed the LLM-as-judge decision:
+   Deepika added a judge (gpt-oss-120b) that scored the same 44 signals as
+   the human review, reported in section 8. The other two suggestions
+   stayed rejected.
 
 VERIFY: each teammate confirms the sentences above that describe their own
 work.
@@ -625,7 +625,6 @@ signal with verified quotes in thinking mode, which is the quality bar
 the pipeline needs, but one document cannot show how much accuracy the
 quantization cost. A fair test would run the 11 evaluation documents
 through the local model and score them like the hosted runs.
-<!-- confirm: Pranav -->
 
 The project also uses two other optimizations. Model size: the 8B model
 was the fastest configuration (3.7 s mean) at the cost of relevance (5/11
@@ -677,7 +676,6 @@ pay-per-token endpoint run as a weekly batch job, with the brief reviewed
 in the app, is the best fit. A self-hosted quantized model becomes the
 better choice if the pipeline is extended to internal or customer
 documents that cannot be sent to a hosted service.
-<!-- confirm: Pranav -->
 
 ## 14. Sources
 

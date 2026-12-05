@@ -8,7 +8,7 @@
   demo app", "Add Streamlit demo app with Analyze, Compare and Brief
   tabs", "Add warmed demo call cache and smoke-test results" and
   "Document the demo app and add the app extra" on `pranav/stage3-app`
-- Reviewed by: pending (Pranav)
+- Reviewed by: Pranav Dhinakar, 2026-12-05
 
 ## What changed and why
 

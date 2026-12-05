@@ -8,7 +8,7 @@
   video
 - Pull request or commit: commit "Allow the demo app's call cache
   directory to be overridden" on `pranav/stage3-app`
-- Reviewed by: pending (Pranav)
+- Reviewed by: Pranav Dhinakar, 2026-12-05
 
 ## What changed and why
 

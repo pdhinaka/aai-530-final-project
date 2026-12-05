@@ -6,7 +6,7 @@
   (`claude-sonnet-5-5`, `claude-opus-5-5`)
 - Pull request or commit: "Move landed evaluation files to their repo paths"
   on `pranav/stage3-app`
-- Reviewed by: pending (Pranav)
+- Reviewed by: Pranav Dhinakar, 2026-12-05
 
 ## What changed and why
 

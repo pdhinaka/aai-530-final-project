@@ -8,7 +8,7 @@
   so a rerun leaves them unchanged", "Update README and .env.example for
   CLI-profile credentials and the demo app" and "Fix CODEOWNERS, ignore
   swap files and update the roadmap" on `pranav/stage3-app`
-- Reviewed by: pending (Pranav)
+- Reviewed by: Pranav Dhinakar, 2026-12-05
 
 ## What changed and why
 
