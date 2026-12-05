@@ -8,7 +8,17 @@ product strategy analysts. AAI-530 Final Project 7.1, Team 7.
 
 ## Review this project
 
-<!-- demo materials: added by demo-materials -->
+![Short screen recording of the app analyzing MKT01 and showing the schema and quote checks](docs/screenshots/demo.gif)
+
+The GIF is cut from a recording with live Databricks calls.
+[Full demo video (6:58) and short cut (1:33)](https://github.com/pdhinaka/aai-530-final-project/releases/tag/demo-video)
+
+| | |
+| --- | --- |
+| ![Analyze tab showing the signal fields for MKT01 with prompt v3 on Llama 3.3 70B](docs/screenshots/01-analyze-signal.png) | ![Analyze tab for REG01 showing a not_found quote and the held-for-review notice](docs/screenshots/02-verifier.png) |
+| Analyze: the signal for MKT01 (V3, 70B). | Verifier: schema check and quote statuses for REG01. |
+| ![Compare tab showing prompt V1 failing the schema check and V3 passing it on MKT01](docs/screenshots/03-compare.png) | ![Brief tab showing the weekly brief built from the dev-document call cache](docs/screenshots/04-brief.png) |
+| Compare: V1 against V3 on MKT01. | Brief: the weekly brief from the call cache. |
 
 You can review the project without Databricks access. The app opens on
 recorded results and needs no credentials. It needs Python 3.12.
