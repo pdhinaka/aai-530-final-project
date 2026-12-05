@@ -20,6 +20,10 @@ The GIF is cut from a recording with live Databricks calls.
 | ![Compare tab showing prompt V1 failing the schema check and V3 passing it on MKT01](docs/screenshots/03-compare.png) | ![Brief tab showing the weekly brief built from the dev-document call cache](docs/screenshots/04-brief.png) |
 | Compare: V1 against V3 on MKT01. | Brief: the weekly brief from the call cache. |
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/pdhinaka/aai-530-final-project?quickstart=1)
+
+Opening the badge starts a GitHub Codespace that installs the app, starts it offline and opens a preview tab; it uses the opener's free Codespaces hours.
+
 You can review the project without Databricks access. The app opens on
 recorded results and needs no credentials. It needs Python 3.12.
 

@@ -4,6 +4,9 @@ Streamlit demo of the signals pipeline (stage 3, Pranav Dhinakar). It
 takes a healthcare market document to a structured signal with verified
 evidence quotes, and from there to the weekly brief.
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/pdhinaka/aai-530-final-project?quickstart=1)
+Opening the badge installs the app, starts it offline and opens a preview tab; it uses the opener's free Codespaces hours.
+
 ## Install
 
 From the repository root, in a Python 3.12 environment:
