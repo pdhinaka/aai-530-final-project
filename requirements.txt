@@ -1,0 +1,7 @@
+databricks-sdk[openai]
+openai
+httpx
+pydantic>=2
+python-dotenv
+streamlit
+-e .

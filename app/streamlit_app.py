@@ -292,10 +292,10 @@ def main():
                        "from it with no call.")
         else:
             live = False
-            st.warning("Offline mode: no Databricks credentials "
-                       "(DATABRICKS_CONFIG_PROFILE or DATABRICKS_HOST). "
-                       "The app serves the call cache and recorded runs "
-                       "only.")
+            st.warning("Offline mode: this copy has no Databricks "
+                       "sign-in, so it shows saved results from earlier "
+                       "live calls and recorded runs. Live calls need a "
+                       "Databricks sign-in (see the README).")
     if not live:
         st.warning("Offline: results come from the call cache or from "
                    "recorded runs, never from a live call.")
