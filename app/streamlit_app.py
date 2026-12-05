@@ -14,7 +14,6 @@ from signals.data import (
     load_manifest,
     load_org_profile,
 )
-from signals.scoring import load_eval_run_ids
 
 st.set_page_config(page_title="Cascadia signals demo", layout="wide")
 
@@ -248,7 +247,6 @@ def compare_models():
 
 
 def brief_tab():
-    eval_ids = load_eval_run_ids()
     options = {}
     for r in runs():
         options[f"Recorded run {r['run_id']} ({r['prompt_version']}, "
@@ -258,8 +256,8 @@ def brief_tab():
         options[f"Call cache: V3 on {label}, dev documents"] = (
             "cache", endpoint)
     labels = list(options)
-    default = next(i for i, k in enumerate(labels)
-                   if eval_ids["v3-70B"] in k)
+    default = labels.index(
+        f"Call cache: V3 on {next(iter(backends.MODELS))}, dev documents")
     picked = st.selectbox("Source of the brief", labels, index=default)
     kind, value = options[picked]
     if kind == "run":
