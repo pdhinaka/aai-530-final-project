@@ -2,12 +2,13 @@
   "name": "AAI-530 signals demo",
   "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
   "postCreateCommand": "pip install -e \".[app]\"",
-  "postAttachCommand": "streamlit run app/streamlit_app.py --server.headless true --server.enableCORS false --server.enableXsrfProtection false",
+  "waitFor": "postCreateCommand",
+  "postStartCommand": "nohup streamlit run app/streamlit_app.py --server.headless true --server.enableCORS false --server.enableXsrfProtection false > /tmp/streamlit.log 2>&1 &",
   "forwardPorts": [8501],
   "portsAttributes": {
     "8501": {
       "label": "Demo app",
-      "onAutoForward": "openPreview"
+      "onAutoForward": "openBrowser"
     }
   },
   "customizations": {
