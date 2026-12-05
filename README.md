@@ -8,6 +8,12 @@ product strategy analysts. AAI-530 Final Project 7.1, Team 7.
 
 ## Review this project
 
+Three ways to try the app, quickest first:
+
+1. Hosted copy, no install: [aai-530-cascadia.streamlit.app](https://aai-530-cascadia.streamlit.app). It runs offline on the saved call cache and recorded runs. If nobody has opened it for 12 hours it may show a "wake up" button; click it and wait.
+2. GitHub Codespaces, in the browser with nothing installed: the badge below.
+3. Local run: the commands below.
+
 ![Short screen recording of the app analyzing MKT01 and showing the schema and quote checks](docs/screenshots/demo.gif)
 
 The GIF is cut from a recording with live Databricks calls.
@@ -63,11 +69,11 @@ python notebooks/02_score_and_brief.py
 Stage 1 (data, profile, prompts V1 and V2, pipeline) is done. Stage 2 (V3,
 verifier, 55-call evaluation) is built and committed; its handoff note
 (`docs/handoff/deepika.md`) is still an empty template. Stage 3 (demo app,
-end-to-end tests, documentation) is done on `pranav/stage3-app`, and the
-README still needs the demo screenshots and video link. Stage 0 is open
-(the skeleton has not been checked against `docs/setup/02-repo-spec.md`).
-Stage 4, the presentation and submission, is not started. See
-`docs/ROADMAP.md`.
+end-to-end tests, documentation, demo materials, hosted copy and
+Codespaces) is done and merged into `main` (pull requests #4, #5 and #6).
+Stage 0 is open (the skeleton has not been checked against
+`docs/setup/02-repo-spec.md`). Stage 4, the presentation and submission, is
+in progress. See `docs/ROADMAP.md`.
 
 ## Demo app
 

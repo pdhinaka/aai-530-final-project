@@ -10,8 +10,8 @@ decision record, which is linked from the stage.
 | 0 | Repository setup | Pranav Dhinakar | in progress | 2026-11-12 | |
 | 1 | Data, profile, pipeline, V1 and V2 | Lashana Narayan | done | 2026-11-22 | 2026-11-27 |
 | 2 | V3, verifier, evaluation | Deepika Shrestha | in progress | 2026-11-27 | |
-| 3 | Consolidation and end-to-end testing | Pranav Dhinakar | in progress | 2026-12-04 | |
-| 4 | Presentation and submission | All | not started | | |
+| 3 | Consolidation and end-to-end testing | Pranav Dhinakar | done | 2026-12-04 | 2026-12-05 |
+| 4 | Presentation and submission | All | in progress | 2026-12-05 | |
 
 ## Stage 0, Repository setup
 
@@ -84,12 +84,14 @@ Exit criteria:
       Streamlit, 2026-12-04)
 - [x] End-to-end use-case tests (`tests/test_app_e2e.py`,
       `tests/test_app_tabs.py`, offline)
-- [ ] README complete (review path and status are written; screenshots
-      and the video link are still to be added)
+- [x] README complete (review path, screenshots, demo GIF and video link;
+      `docs/screenshots/`, `README.md`)
 - [x] Project documentation, prompt and testing appendix, and AI use and
       ethics reflection written in `docs/` (`docs/PROJECT_DOCUMENTATION.md`,
-      `docs/APPENDIX.md`; six `confirm: Pranav` markers and section 11
-      await his review)
+      `docs/APPENDIX.md`; the `confirm: Pranav` markers are gone, and the
+      VERIFY items that name Deepika remain)
+- [x] Hosted copy and Codespaces review paths (`app/requirements.txt`,
+      `.devcontainer/devcontainer.json`; pull requests #5 and #6)
 
 ## Stage 4, Presentation and submission
 
