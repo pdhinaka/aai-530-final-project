@@ -1,0 +1,73 @@
+{
+  "attempts": [
+    {
+      "key": {
+        "backend": "ollama",
+        "model": "qwen3.5:9b-q4_K_M",
+        "prompt_version": "v3",
+        "temperature": 0.0,
+        "max_tokens": 2500,
+        "doc_id": "MKT01",
+        "schema_enforced": true,
+        "reasoning_effort": "none"
+      },
+      "key_hash": "6d1cec11185fbd63",
+      "raw": "{\n  \"summary\": \"On October 20, 2026, Cohere Health announced an expansion of its platform into medical drug utilization management (DUM), integrating it with existing prior authorization capabilities on the Cohere Unify™ platform. The company highlighted that its clinically trained AI systems support approximately 15 million healthcare decisions annually and are built to address evolving federal requirements like CMS-0057-F.\",\n  \"category\": \"Market / technology\",\n  \"relevance\": \"High\",\n  \"relevance_rationale\": \"Cohere Health is a named competitor in the 'AI-driven prior authorization' segment. This expansion directly impacts Cascadia's strategic priority of competing for health plan contracts and maintaining relevance as payers seek unified platforms that handle both medical necessity and drug utilization.\",\n  \"business_impact\": \"Interpretation: Cohere Health’s move to unify medical and drug utilization management presents a competitive risk by offering a more comprehensive solution than standalone systems. This could accelerate the trend of health plans preferring vendors with integrated capabilities, potentially reducing demand for best-of-breed point solutions if Cascadia does not similarly integrate its Auth product or partner on DUM functionality.\",\n  \"opportunity_or_risk\": \"Risk\",\n  \"affected_products\": [\"Cascadia Auth\"],\n  \"evidence\": [\n    {\n      \"claim\": \"Cohere Health announced an expansion into medical drug utilization management, with drug and medical services decisions now sharing the same clinical intelligence layer.\",\n      \"quote\": \"today announced its expansion into medical drug utilization management, with drug and medical services decisions now sharing the same clinical intelligence layer on the Cohere Unify™ platform.\"\n    },\n    {\n      \"claim\": \"Cohere Health's clinically trained AI systems support a significant volume of annual healthcare decisions.\",\n      \"quote\": \"Cohere Health’s clinically trained AI systems, which support 15 million healthcare decisions annually, help assemble the documentation and plan-specific criteria needed for each drug review.\"\n    },\n    {\n      \"claim\": \"The company's interoperability solution is built on FHIR standards.\",\n      \"quote\": \"Cohere Connect™, the company’s interoperability solution, is built on FHIR® standards\"\n    }\n  ],\n  \"monitor_next\": [\n    \"Announcement of specific health plan clients adopting Cohere Health's new drug utilization management capabilities.\",\n    \"Further details on how Cohere Unify handles CMS medical drug authorization requirements upon finalization of the rule.\"\n  ]\n}",
+      "finish_reason": "stop",
+      "model_reported": "qwen3.5:9b-q4_K_M",
+      "input_tokens": 2382,
+      "output_tokens": 537,
+      "latency_s": 17.66,
+      "reasoning_chars": 0,
+      "content_has_think_tag": false,
+      "signal": {
+        "summary": "On October 20, 2026, Cohere Health announced an expansion of its platform into medical drug utilization management (DUM), integrating it with existing prior authorization capabilities on the Cohere Unify™ platform. The company highlighted that its clinically trained AI systems support approximately 15 million healthcare decisions annually and are built to address evolving federal requirements like CMS-0057-F.",
+        "category": "Market / technology",
+        "relevance": "High",
+        "relevance_rationale": "Cohere Health is a named competitor in the 'AI-driven prior authorization' segment. This expansion directly impacts Cascadia's strategic priority of competing for health plan contracts and maintaining relevance as payers seek unified platforms that handle both medical necessity and drug utilization.",
+        "business_impact": "Interpretation: Cohere Health’s move to unify medical and drug utilization management presents a competitive risk by offering a more comprehensive solution than standalone systems. This could accelerate the trend of health plans preferring vendors with integrated capabilities, potentially reducing demand for best-of-breed point solutions if Cascadia does not similarly integrate its Auth product or partner on DUM functionality.",
+        "opportunity_or_risk": "Risk",
+        "affected_products": [
+          "Cascadia Auth"
+        ],
+        "evidence": [
+          {
+            "claim": "Cohere Health announced an expansion into medical drug utilization management, with drug and medical services decisions now sharing the same clinical intelligence layer.",
+            "quote": "today announced its expansion into medical drug utilization management, with drug and medical services decisions now sharing the same clinical intelligence layer on the Cohere Unify™ platform."
+          },
+          {
+            "claim": "Cohere Health's clinically trained AI systems support a significant volume of annual healthcare decisions.",
+            "quote": "Cohere Health’s clinically trained AI systems, which support 15 million healthcare decisions annually, help assemble the documentation and plan-specific criteria needed for each drug review."
+          },
+          {
+            "claim": "The company's interoperability solution is built on FHIR standards.",
+            "quote": "Cohere Connect™, the company’s interoperability solution, is built on FHIR® standards"
+          }
+        ],
+        "monitor_next": [
+          "Announcement of specific health plan clients adopting Cohere Health's new drug utilization management capabilities.",
+          "Further details on how Cohere Unify handles CMS medical drug authorization requirements upon finalization of the rule."
+        ]
+      },
+      "parse_error": "category='Market / technology' not in ['Regulatory/policy', 'Payer/UM', 'Market/technology']",
+      "schema_valid": false,
+      "quote_checks": [
+        {
+          "quote": "today announced its expansion into medical drug utilization management, with drug and medical services decisions now sharing the same clinical intelligence layer on the Cohere Unify™ platform.",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "Cohere Health’s clinically trained AI systems, which support 15 million healthcare decisions annually, help assemble the documentation and plan-specific criteria needed for each drug review.",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "Cohere Connect™, the company’s interoperability solution, is built on FHIR® standards",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    }
+  ]
+}

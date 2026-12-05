@@ -1,0 +1,65 @@
+{
+  "attempts": [
+    {
+      "key": {
+        "backend": "ollama",
+        "model": "qwen3.5:9b-q4_K_M",
+        "prompt_version": "v3",
+        "temperature": 0.0,
+        "max_tokens": 2500,
+        "doc_id": "MKT01",
+        "schema_enforced": true
+      },
+      "key_hash": "884ddb644a821720",
+      "raw": "{\n  \"summary\": \"On October 20, 2026, Cohere Health announced an expansion of its Unify platform to include medical drug utilization management alongside prior authorization decisions using clinical AI and FHIR interoperability standards.\",\n  \"category\": \"Market/technology\",\n  \"relevance\": \"High\",\n  \"relevance_rationale\": \"Cohere Health is a named competitor in the 'AI-driven prior authorization' category within Cascadia's profile. This expansion directly overlaps with Cascadia Auth and Criteria products used by core health plan customers.\",\n  \"business_impact\": \"Interpretation: Cohere Health, identified as an adjacent vendor/competitor for AI-driven prior authorization, is integrating drug utilization management into its platform to compete on unified decisioning capabilities relevant to Cascadia's commercial/Medicare Advantage customer base. This development could shift competitive positioning in the UM market if customers prioritize platforms that combine medical and drug services or offer specific FHIR interoperability features highlighted here.\",\n  \"opportunity_or_risk\": \"Risk\",\n  \"affected_products\": [\n    \"Cascadia Auth\",\n    \"Cascadia Criteria\"\n  ],\n  \"evidence\": [\n    {\n      \"claim\": \"Cohere Health announced its expansion into medical drug utilization management on the Cohere Unify platform.\",\n      \"quote\": \"Cohere Health®, the leading clinical intelligence and operations platform for health plans, today announced its expansion into medical drug utilization management, with drug and medical services decisions now sharing the same clinical intelligence layer on the Cohere Unify™ platform.\"\n    },\n    {\n      \"claim\": \"The solution supports CMS interoperability requirements relevant to Cascadia's strategic priorities.\",\n      \"quote\": \"Cohere Connect™, the company's interoperability solution, is built on FHIR® standards and already in production for CMS-0057-F. Those same proven capabilities will also support CMS medical drug authorization requirements upon finalization of the rule.\"\n    }\n  ],\n  \"monitor_next\": [\n    \"Cohere Health product launch details or feature specifications for its new drug utilization management module.\",\n    \"Announcements regarding customer adoption rates or case studies involving Cohere's expanded Unify platform capabilities.\",\n    \"Updates on CMS medical drug authorization rule finalization timelines mentioned in the press release.\"\n  ]\n}",
+      "finish_reason": "stop",
+      "model_reported": "qwen3.5:9b-q4_K_M",
+      "input_tokens": 4286,
+      "output_tokens": 502,
+      "latency_s": 90.12,
+      "reasoning_chars": 9152,
+      "content_has_think_tag": false,
+      "signal": {
+        "summary": "On October 20, 2026, Cohere Health announced an expansion of its Unify platform to include medical drug utilization management alongside prior authorization decisions using clinical AI and FHIR interoperability standards.",
+        "category": "Market/technology",
+        "relevance": "High",
+        "relevance_rationale": "Cohere Health is a named competitor in the 'AI-driven prior authorization' category within Cascadia's profile. This expansion directly overlaps with Cascadia Auth and Criteria products used by core health plan customers.",
+        "business_impact": "Interpretation: Cohere Health, identified as an adjacent vendor/competitor for AI-driven prior authorization, is integrating drug utilization management into its platform to compete on unified decisioning capabilities relevant to Cascadia's commercial/Medicare Advantage customer base. This development could shift competitive positioning in the UM market if customers prioritize platforms that combine medical and drug services or offer specific FHIR interoperability features highlighted here.",
+        "opportunity_or_risk": "Risk",
+        "affected_products": [
+          "Cascadia Auth",
+          "Cascadia Criteria"
+        ],
+        "evidence": [
+          {
+            "claim": "Cohere Health announced its expansion into medical drug utilization management on the Cohere Unify platform.",
+            "quote": "Cohere Health®, the leading clinical intelligence and operations platform for health plans, today announced its expansion into medical drug utilization management, with drug and medical services decisions now sharing the same clinical intelligence layer on the Cohere Unify™ platform."
+          },
+          {
+            "claim": "The solution supports CMS interoperability requirements relevant to Cascadia's strategic priorities.",
+            "quote": "Cohere Connect™, the company's interoperability solution, is built on FHIR® standards and already in production for CMS-0057-F. Those same proven capabilities will also support CMS medical drug authorization requirements upon finalization of the rule."
+          }
+        ],
+        "monitor_next": [
+          "Cohere Health product launch details or feature specifications for its new drug utilization management module.",
+          "Announcements regarding customer adoption rates or case studies involving Cohere's expanded Unify platform capabilities.",
+          "Updates on CMS medical drug authorization rule finalization timelines mentioned in the press release."
+        ]
+      },
+      "parse_error": null,
+      "schema_valid": true,
+      "quote_checks": [
+        {
+          "quote": "Cohere Health®, the leading clinical intelligence and operations platform for health plans, today announced its expansion into medical drug utilization management, with drug and medical services decisions now sharing the same clinical intelligence layer on the Cohere Unify™ platform.",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "Cohere Connect™, the company's interoperability solution, is built on FHIR® standards and already in production for CMS-0057-F. Those same proven capabilities will also support CMS medical drug authorization requirements upon finalization of the rule.",
+          "status": "near",
+          "score": 0.996
+        }
+      ]
+    }
+  ]
+}

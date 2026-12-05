@@ -19,6 +19,9 @@ dev = [
     "pytest",
     "ruff",
 ]
+app = [
+    "streamlit",
+]
 
 [tool.setuptools]
 packages = ["signals"]
@@ -35,3 +38,5 @@ extend-exclude = ["*.ipynb"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# The demo app is a script folder, not part of the package.
+pythonpath = ["app"]

@@ -3,7 +3,7 @@
 **Project:** Strategic-signal extraction for Cascadia Clinical Decisions (fictional healthcare software company)
 **Author:** Deepika Shrestha — workstream: blind human ratings → LLM-as-judge evaluation
 **Date:** 2026-12-03 (judge run logged 2026-12-04 02:06 UTC)
-**Source notebook:** `LLM_as_Judge_Rating_Sheet`
+**Source notebook:** `notebooks/03_llm_judge_deepika.ipynb`
 **Audience:** Sections 1–6 are written for a general, non-technical reader. The handoff note and devlog at the end are for the project team.
 
 ---
@@ -19,7 +19,7 @@ Our pipeline turns healthcare news documents into short intelligence summaries f
 
 * On the supported/not-supported question, the AI judge agreed with the human on **36 of 44 summaries (82%)**.
 * But the agreement is one-sided: the human expert caught **8 summaries containing unsupported claims**; the AI judge caught **zero**.
-* The AI judge graded usefulness about **one point higher** than the human on average (4.1 vs 3.1), and gave a top score of 5 to nine summaries the human scored 3 or lower (an 11-item gap of two or more points overall).
+* The AI judge graded usefulness about **one point higher** than the human on average (4.1 vs 3.05), and gave a top score of 5 to nine summaries the human scored 3 or lower (an 11-item gap of two or more points overall).
 * **Bottom line:** the AI judge is a fast, cheap, consistent first pass — but too lenient to replace a human reviewer. Use it as a second opinion that almost never disagrees, not as the final gatekeeper.
 
 ## 2. AI tools used
@@ -33,7 +33,7 @@ Our pipeline turns healthcare news documents into short intelligence summaries f
 ## 3. What we did, step by step
 
 1. The evaluation pipeline produced 44 summaries from 11 sealed healthcare news documents (4 configurations × 11 documents), shuffled into a blind rating sheet (`rating_sheet.csv`).
-2. A human expert (Deepika, "DS") rated all 44 items blind and added a note on every rating (`rating_sheet_rated_final_12032026.csv`).
+2. A human expert (Deepika, "DS") rated all 44 items blind and added a note on every rating (`eval/judge/human_ratings_ds.csv`).
 3. The AI judge rated the same 44 items blind. For each item it saw only three things: the original source document, the summary, and the evidence quotes the summary cited. It returned its Yes/No and 1–5 ratings with a short written justification.
 4. We compared the two ratings item by item, and only then revealed which configuration produced which summary, to average ratings per configuration.
 
@@ -94,7 +94,7 @@ Six of the eight missed claims sit on the deliberately planted low-relevance "de
 * `rating_sheet_llm.csv` — 44 judge ratings: item, doc, unsupported Yes/No, usefulness 1–5, written rationale, judge model, status (all 44 "ok").
 * `rating_judge_summary.csv` — per-configuration aggregates (the table in Section 4).
 * `results/runs/20261204T020620Z_judge_gpt-oss-120b_ffd2.jsonl` — immutable per-call log (latency, tokens, temperature, model). A partial duplicate `20261204T020058Z_judge_gpt-oss-120b_32ef.jsonl` (40 items) is from an interrupted first re-run — safe to ignore or delete.
-* Human ratings: `rating_sheet_rated_final_12032026.csv` (rater DS, 44/44, with per-item notes). This is the file the agreement cell reads — NOT `rating_sheet_done.csv`.
+* Human ratings: `eval/judge/human_ratings_ds.csv` (rater DS, 44/44, with per-item notes). This is the file the agreement cell reads — NOT `rating_sheet_done.csv`.
 * Notebook: `LLM_as_Judge_Rating_Sheet` (Deepika's home folder). Cells: 1 explanation, 2 `%pip install -q "databricks-sdk[openai]"` (required on a fresh serverless session), 3 setup/widgets, 4 judge run, 5 per-config aggregate, 6 judge-vs-human agreement.
 
 **Do not confuse with the parallel judge artifacts** also in `results/deepika/` from the `02_llm_judge` notebook flow: `llm_judge_ratings.csv`, `llm_judge_by_config.csv`, `llm_judge/judge_gpt-oss-120b.jsonl`. Those come from a separate judge run; the numbers quoted in this report are from `rating_sheet_llm.csv` + `rating_judge_summary.csv`.
@@ -109,7 +109,7 @@ Six of the eight missed claims sit on the deliberately planted low-relevance "de
 
 **Open items:**
 
-1. Fold the 8 human-caught unsupported claims into the v4 rubric work (6 of 8 are on the decoy docs DEC02/DEC03; two are "competitor" mislabels of Kaiser Permanente, two are "control group" rewordings).
+1. Fold the 8 human-caught unsupported claims into the v4 rubric work (6 of 8 are on the decoy docs DEC02/DEC03; three are "competitor" mislabels of Kaiser Permanente, two are "control group" rewordings).
 2. Consider a second judge model (dropdown already supports it) to test whether the zero-miss leniency is model-specific.
 3. If a second human rater rates the sheet, add their column and compare judge vs both humans.
 4. Always state the small-sample limitation (44 items, 11 documents).
@@ -119,3 +119,7 @@ Six of the eight missed claims sit on the deliberately planted low-relevance "de
 ## 8. Devlog
 
 * **2026-12-03 (logged 2026-12-04 UTC)** — Built and ran the LLM-as-judge evaluation on the 44-item blind rating sheet. Notebook `LLM_as_Judge_Rating_Sheet`: judge = `system.ai.gpt-oss-120b` at temperature 0, strict-JSON rubric (unsupported_claim_yes_no, usefulness_1to5, rationale), blind to configuration; `rating_key.csv` opened only after judging. Discovered `system.ai.*` models are **not** reachable via `signal_lib.get_client()` (the `/serving-endpoints` route returns 404 for them) — routed judge calls through the AI Gateway OpenAI-compatible endpoint (`/ai-gateway/mlflow/v1`, auth via `WorkspaceClient().config.authenticate()`). First run: 24/44 ok — gpt-oss reasoning consumed the 400-token `max_tokens` budget before emitting JSON; raised to 3,000 → final run **44/44 ok, all first-attempt, mean 3.52s, 150,714 in / 19,693 out tokens** (log `20261204T020620Z_judge_gpt-oss-120b_ffd2.jsonl`). Human ratings supplied by DS in `rating_sheet_rated_final_12032026.csv` (44/44, with notes). Agreement: unsupported-claim Yes/No 36/44 (82%) — all 8 disagreements one-directional (human yes, judge no; 6 of 8 on decoy docs); judge flagged 0 unsupported claims overall vs 8 by the human. Usefulness: MAD 1.07, exact 9/44 (20%), within-1 33/44 (75%); judge means 4.18/4.00/4.00/4.27 vs human 3.00/3.18/3.18/2.82 (v2-70B/v3-70B/v3-70B-repeat/v3-8B) — consistent judge leniency, not config bias. Outputs: `rating_sheet_llm.csv`, `rating_judge_summary.csv`. Note: a parallel judge flow in notebook `02_llm_judge` produced separate artifacts (`llm_judge_ratings.csv`, `llm_judge_by_config.csv`, `llm_judge/`) — kept distinct from this run's outputs.
+
+---
+
+Correction (2026-12-04, Pranav Dhinakar): the human mean usefulness in section 1 now reads 3.05 (134 points over 44 items in `eval/judge/human_ratings_ds.csv`; it was rounded to 3.1), and open item 1 now counts three Kaiser Permanente "competitor" items (R007, R034, R044), matching section 5. Nothing else in this report was changed.
