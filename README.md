@@ -22,7 +22,7 @@ The GIF is cut from a recording with live Databricks calls.
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/pdhinaka/aai-530-final-project?quickstart=1)
 
-Opening the badge starts a GitHub Codespace that installs the app, starts it offline and opens a preview tab; it uses the opener's free Codespaces hours.
+Opening the badge starts a GitHub Codespace; it uses the opener's free Codespaces hours. The first start takes about 3 to 5 minutes while it installs, and the app then opens in a new browser tab. If the browser blocks the tab, open the Ports tab and click the globe icon on port 8501.
 
 You can review the project without Databricks access. The app opens on
 recorded results and needs no credentials. It needs Python 3.12.

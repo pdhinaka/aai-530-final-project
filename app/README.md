@@ -5,7 +5,7 @@ takes a healthcare market document to a structured signal with verified
 evidence quotes, and from there to the weekly brief.
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/pdhinaka/aai-530-final-project?quickstart=1)
-Opening the badge installs the app, starts it offline and opens a preview tab; it uses the opener's free Codespaces hours.
+The first start takes about 3 to 5 minutes, then the app opens in a new tab; if blocked, click the globe icon on port 8501 in the Ports tab. It uses the opener's free Codespaces hours.
 
 ## Install
 
