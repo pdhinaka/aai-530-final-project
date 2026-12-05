@@ -51,6 +51,15 @@ The app opens on `http://localhost:8501` with three tabs.
   committed run or from the call cache, including its "Needs analyst
   review" section.
 
+## Without credentials
+
+Install with `pip install -e ".[app]"` in a Python 3.12 venv and run
+`streamlit run app/streamlit_app.py`; no sign-in is needed. Analyze serves
+the call cache for V3 on Llama 3.3 70B and Llama 3.1 8B on DEC01, MKT01,
+PAY01 and REG01. Compare and Brief read committed runs and the cache. Each
+result says whether it is a call cache result or a recorded run. New live
+calls and pasted documents need a Databricks sign-in.
+
 ## Offline mode
 
 Without `DATABRICKS_CONFIG_PROFILE` or `DATABRICKS_HOST` the app runs

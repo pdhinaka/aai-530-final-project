@@ -6,14 +6,25 @@ signal for a fictional clinical decision support company, Cascadia Clinical
 Decisions. Signals with verified quotes roll up into a weekly brief for
 product strategy analysts. AAI-530 Final Project 7.1, Team 7.
 
-## Status
+## Review this project
 
-Stage 1 (data, profile, prompts V1 and V2, pipeline) is done. Stage 2 (V3,
-verifier, 55-call evaluation) is in progress, waiting on its handoff note.
-Stage 3 (consolidation, demo app, documentation) is in progress. Stages 0
-and 4 are not finished. See `docs/ROADMAP.md`.
+<!-- demo materials: added by demo-materials -->
 
-## Start here (for reviewers)
+You can review the project without Databricks access. The app opens on
+recorded results and needs no credentials. It needs Python 3.12.
+
+```
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[app]"
+streamlit run app/streamlit_app.py
+```
+
+Offline, Analyze serves the saved call cache for V3 on Llama 3.3 70B and on
+Llama 3.1 8B for the dev documents DEC01, MKT01, PAY01 and REG01. Compare
+and Brief work fully offline, and every result is labeled as a call cache
+result or a recorded run. A new live call or a pasted document needs a
+Databricks sign-in (`app/README.md`).
 
 | To see | Open |
 | --- | --- |
@@ -25,14 +36,24 @@ and 4 are not finished. See `docs/ROADMAP.md`.
 | Every model call, with raw output and quote checks | `eval/runs/*.jsonl` |
 | Why the project looks the way it does | `docs/decisions/`, `docs/devlog/` |
 
-You can review everything without credentials. The code needs Python 3.12.
-To reproduce the results
-tables and the brief from the committed runs, with no model calls:
+To reproduce the results tables and the brief from the committed runs, with
+no model calls:
 
 ```
 pip install -e ".[dev]"
 python notebooks/02_score_and_brief.py
 ```
+
+## Status
+
+Stage 1 (data, profile, prompts V1 and V2, pipeline) is done. Stage 2 (V3,
+verifier, 55-call evaluation) is built and committed; its handoff note
+(`docs/handoff/deepika.md`) is still an empty template. Stage 3 (demo app,
+end-to-end tests, documentation) is done on `pranav/stage3-app`, and the
+README still needs the demo screenshots and video link. Stage 0 is open
+(the skeleton has not been checked against `docs/setup/02-repo-spec.md`).
+Stage 4, the presentation and submission, is not started. See
+`docs/ROADMAP.md`.
 
 ## Demo app
 

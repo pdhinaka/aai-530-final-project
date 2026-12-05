@@ -67,7 +67,8 @@ Exit criteria:
 - [x] Results table generated from committed runs
       (`notebooks/02_score_and_brief.py`, `eval/results_eval.csv`)
 - [x] Weekly-brief output (`docs/examples/weekly_brief_v3_70b.md`)
-- [ ] Handoff note written
+- [ ] Handoff note written (`docs/handoff/deepika.md` is still the empty
+      template: date, next owner and every section are blank)
 
 ## Stage 3, Consolidation and end-to-end testing
 
@@ -81,10 +82,14 @@ Exit criteria:
 
 - [x] One coherent application with a demo interface (`app/`,
       Streamlit, 2026-12-04)
-- [ ] End-to-end use-case tests
-- [ ] README complete
-- [ ] Project documentation, prompt and testing appendix, and AI use and
-      ethics reflection written in `docs/`
+- [x] End-to-end use-case tests (`tests/test_app_e2e.py`,
+      `tests/test_app_tabs.py`, offline)
+- [ ] README complete (review path and status are written; screenshots
+      and the video link are still to be added)
+- [x] Project documentation, prompt and testing appendix, and AI use and
+      ethics reflection written in `docs/` (`docs/PROJECT_DOCUMENTATION.md`,
+      `docs/APPENDIX.md`; six `confirm: Pranav` markers and section 11
+      await his review)
 
 ## Stage 4, Presentation and submission
 
