@@ -4,6 +4,13 @@ Run from the repository root with `streamlit run app/streamlit_app.py`.
 """
 
 import json
+import sys
+from pathlib import Path
+
+# Streamlit Cloud runs the script without installing the package.
+ROOT_DIR = str(Path(__file__).resolve().parents[1])
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
 import backends
 import streamlit as st
