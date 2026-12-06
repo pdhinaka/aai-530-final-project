@@ -7,6 +7,8 @@ evidence quotes, and from there to the weekly brief.
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/pdhinaka/aai-530-final-project?quickstart=1)
 The first start takes about 3 to 5 minutes, then the app opens in a new tab; if blocked, click the globe icon on port 8501 in the Ports tab. It uses the opener's free Codespaces hours.
 
+Hosted copy, no install: https://aai-530-cascadia.streamlit.app (offline mode; may need a "wake up" click after 12 idle hours).
+
 ## Install
 
 From the repository root, in a Python 3.12 environment:
