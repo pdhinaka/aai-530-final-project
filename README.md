@@ -6,7 +6,7 @@ signal for a fictional clinical decision support company, Cascadia Clinical
 Decisions. Signals with verified quotes roll up into a weekly brief for
 product strategy analysts. AAI-530 Final Project 7.1, Team 7.
 
-[Try the app](https://aai-530-cascadia.streamlit.app) · [Demo video](https://github.com/pdhinaka/aai-530-final-project/releases/tag/demo-video) · [Project documentation](docs/PROJECT_DOCUMENTATION.md) · [Prompt and testing appendix](docs/APPENDIX.md)
+[Team presentation video (22:39)](https://github.com/pdhinaka/aai-530-final-project/releases/download/demo-video/team7-presentation.mp4) · [Try the app](https://aai-530-cascadia.streamlit.app) · [Demo video](https://github.com/pdhinaka/aai-530-final-project/releases/tag/demo-video) · [Project documentation](docs/PROJECT_DOCUMENTATION.md) · [Prompt and testing appendix](docs/APPENDIX.md)
 
 ![Short screen recording of the app analyzing MKT01 and showing the schema and quote checks](docs/screenshots/demo.gif)
 
@@ -19,7 +19,7 @@ The GIF is cut from a recording with live Databricks calls.
 | Project documentation | [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md) |
 | Prompt and testing appendix | [`docs/APPENDIX.md`](docs/APPENDIX.md): [prompts](docs/APPENDIX.md#1-prompts), [test cases](docs/APPENDIX.md#2-test-cases), [evaluation criteria](docs/APPENDIX.md#3-evaluation-criteria), [results](docs/APPENDIX.md#4-results), [example outputs](docs/APPENDIX.md#5-example-outputs) |
 | AI use and ethical reflection | Documentation [§11 Use of AI during development](docs/PROJECT_DOCUMENTATION.md#11-use-of-ai-during-development) and [§10 Ethical and responsible-use considerations](docs/PROJECT_DOCUMENTATION.md#10-ethical-and-responsible-use-considerations) |
-| Presentation and demonstration | [Demo video release](https://github.com/pdhinaka/aai-530-final-project/releases/tag/demo-video): full video (6:58) and short cut (1:33). Team presentation recording: link to be added. |
+| Presentation and demonstration | [Demo video release](https://github.com/pdhinaka/aai-530-final-project/releases/tag/demo-video): full video (6:58) and short cut (1:33). Team presentation recording: [team7-presentation.mp4](https://github.com/pdhinaka/aai-530-final-project/releases/download/demo-video/team7-presentation.mp4) (22:39). |
 | Requirement 1, applied use case and users | Documentation [§1 Purpose and intended users](docs/PROJECT_DOCUMENTATION.md#1-purpose-and-intended-users) and [§2 Use case and signal definition](docs/PROJECT_DOCUMENTATION.md#2-use-case-and-signal-definition); organization profile [`configs/cascadia/profile.md`](configs/cascadia/profile.md) |
 | Requirement 2, LLM integration | Documentation [§3 LLM integration](docs/PROJECT_DOCUMENTATION.md#3-llm-integration); model client [`signals/client.py`](signals/client.py); [Models](#models) below |
 | Requirement 3, prompt customization | [`prompts/v1.md`](prompts/v1.md), [`prompts/v2.md`](prompts/v2.md), [`prompts/v3.md`](prompts/v3.md) and [`prompts/CHANGELOG.md`](prompts/CHANGELOG.md); output schema [`configs/cascadia/signal_schema.json`](configs/cascadia/signal_schema.json); Documentation [§4 Prompt and instruction strategy](docs/PROJECT_DOCUMENTATION.md#4-prompt-and-instruction-strategy) |
